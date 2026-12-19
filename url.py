@@ -1,0 +1,1 @@
+API_URL = "https://api.exchange.coinbase.com/products/BTC-USD/trades"
