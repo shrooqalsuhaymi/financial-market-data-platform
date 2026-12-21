@@ -1,8 +1,7 @@
 import requests
 import time
 from url import API_URL
-import json
-import datetime
+
 
 
 
@@ -67,26 +66,12 @@ def extract_all(url,page,limit, cursor, max_pages):
 
 if __name__ == "__main__":
     ids = set()
-    items, cursor, all_cursor = main(API_URL,page,limit, cursor, max_pages)
+    items, cursor, all_cursor = main(API_URL, page, limit, cursor, max_pages)
 
     for item in items:
         ids.add(item["trade_id"])
 
-    trans = json.dumps(items)
-    trans = trans.encode("utf-8")
-
-    start = datetime.datetime.fromisoformat(items[0]["time"])
-    end = datetime.datetime.fromisoformat(items[-1]["time"])
-
-
-    diff = start - end
-    print(len(items)/(diff.total_seconds()/60))
-
-
-    #print(f"Number of trades:{len(items)}\nTotal size in bytes:{len(trans)}\nAverage record size:{len(trans)/len(items)}")
-
-
-    #print(f"Number of trades:{len(items)}\nNumber of unique trade IDs:{len(ids)}\nNumber of cursors received:{len(all_cursor)}\nLast cursor:{cursor}")
-
-
-
+    print(f"Number of trades: {len(items)}")
+    print(f"Number of unique trade IDs: {len(ids)}")
+    print(f"Number of cursors received: {len(all_cursor)}")
+    print(f"Last cursor: {cursor}")

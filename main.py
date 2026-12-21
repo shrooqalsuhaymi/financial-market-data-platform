@@ -16,11 +16,17 @@ def main():
         API_URL, page, limit, cursor, max_pages
     )
 
+    if not items:
+        print("No trades extracted")
+        return
+
     key = generate_key(product)
 
     save_items = save_raw_data(s3, bucket, key, items)
 
     read_items = read_raw_data(s3, bucket, key)
+    if items != read_items:
+        raise ValueError("Data does not match")
 
 
     print("Extracted trades:", len(items))
