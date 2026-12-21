@@ -1,6 +1,8 @@
 import requests
 import time
 from url import API_URL
+import json
+import datetime
 
 
 
@@ -70,10 +72,21 @@ if __name__ == "__main__":
     for item in items:
         ids.add(item["trade_id"])
 
-    print(f"Number of trades:{len(items)}\nNumber of unique trade IDs:{len(ids)}\nNumber of cursors received:{len(all_cursor)}\nLast cursor:{cursor}")
+    trans = json.dumps(items)
+    trans = trans.encode("utf-8")
+
+    start = datetime.datetime.fromisoformat(items[0]["time"])
+    end = datetime.datetime.fromisoformat(items[-1]["time"])
 
 
+    diff = start - end
+    print(len(items)/(diff.total_seconds()/60))
 
+
+    #print(f"Number of trades:{len(items)}\nTotal size in bytes:{len(trans)}\nAverage record size:{len(trans)/len(items)}")
+
+
+    #print(f"Number of trades:{len(items)}\nNumber of unique trade IDs:{len(ids)}\nNumber of cursors received:{len(all_cursor)}\nLast cursor:{cursor}")
 
 
 

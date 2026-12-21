@@ -1,0 +1,42 @@
+
+services:
+  seaweedfs:
+    image: chrislusf/seaweedfs@sha256:f26673b1a6c7545d8b68f70513ebe07b71d2c5d1173357039e5b679bcb5ea168
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8333:8333"
+
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:?required}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:?required}
+      S3_BUCKET: ${S3_BUCKET:?required}
+
+    volumes:
+      - seaweedfs_data:/data
+
+  postgres:
+    image: postgres:17.4
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:5432:5432"
+
+    environment:
+      POSTGRES_USER: ${DB_USER:?required}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?required}
+      POSTGRES_DB: ${DB_NAME:?required}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  seaweedfs_data:
+  postgres_data:
