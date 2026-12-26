@@ -62,6 +62,96 @@ def extract_all(url,page,limit, cursor, max_pages):
     return data_list , cursor , all_cursor
 
 
+def extract_incremental(url, limit, watermark, max_pages=100):
+    if not 1 <= limit <= 1000:
+        raise ValueError("Invalid page limit")
+
+    if watermark <= 0 or max_pages <= 0:
+        raise ValueError("Invalid extraction parameters")
+
+    items = []
+    seen_cursors = set()
+    cursor = None
+    previous_id = None
+
+    for page_number in range(1, max_pages + 1):
+        result, next_cursor = extract(url, limit, cursor)
+
+        if not isinstance(result, list) or not result:
+            raise RuntimeError("Watermark not reached")
+
+        for item in result:
+            trade_id = item.get("trade_id")
+
+            if type(trade_id) is not int or trade_id <= 0:
+                raise ValueError("Invalid trade ID")
+
+            if previous_id is not None and trade_id >= previous_id:
+                raise RuntimeError("Unexpected trade ordering")
+
+            previous_id = trade_id
+
+            if trade_id == watermark:
+                new_watermark = items[0]["trade_id"] if items else watermark
+                return items, new_watermark, page_number
+
+            if trade_id < watermark:
+                raise RuntimeError("Saved watermark was skipped")
+
+            items.append(item)
+
+        if not next_cursor or next_cursor in seen_cursors:
+            raise RuntimeError("Invalid or repeated cursor")
+
+        seen_cursors.add(next_cursor)
+        cursor = next_cursor
+
+    raise RuntimeError("Page limit reached before watermark")
+
+
+def extract_trade_range(
+    url, start_id, end_id, limit=1000, max_pages=100
+):
+    if start_id <= 0 or end_id < start_id:
+        raise ValueError("Invalid trade range")
+
+    if not 1 <= limit <= 1000 or max_pages <= 0:
+        raise ValueError("Invalid extraction parameters")
+
+    items = []
+    cursor = str(end_id + 1)
+    seen_cursors = {cursor}
+    expected_id = end_id
+
+    for page_number in range(1, max_pages + 1):
+        result, next_cursor = extract(url, limit, cursor)
+
+        if not isinstance(result, list) or not result:
+            raise RuntimeError("Historical range not completed")
+
+        for item in result:
+            trade_id = item.get("trade_id")
+
+            if type(trade_id) is not int or trade_id != expected_id:
+                raise RuntimeError(
+                    f"Expected trade {expected_id}, received {trade_id}"
+                )
+
+            items.append(item)
+
+            if trade_id == start_id:
+                return items, page_number
+
+            expected_id -= 1
+
+        if not next_cursor or next_cursor in seen_cursors:
+            raise RuntimeError("Invalid or repeated cursor")
+
+        seen_cursors.add(next_cursor)
+        cursor = next_cursor
+
+    raise RuntimeError("Page limit reached before completing range")
+
 
 
 if __name__ == "__main__":

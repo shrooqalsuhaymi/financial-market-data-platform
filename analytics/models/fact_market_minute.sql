@@ -1,16 +1,60 @@
-WITH minute_trades AS (
-    SELECT
-        product_id,
-        trade_id,
-        trade_time,
-        price,
-        size,
+{{
+    config(
+        materialized='incremental',
+        unique_key=['product_id', 'minute_start_utc'],
+        incremental_strategy='delete+insert',
+        on_schema_change='fail'
+    )
+}}
 
+WITH
+
+{% if is_incremental() %}
+
+changed_minutes AS (
+    SELECT DISTINCT
+        product_id,
         DATE_TRUNC(
             'minute', trade_time AT TIME ZONE 'UTC'
         ) AS minute_start_utc
 
     FROM {{ source('silver', 'trades') }}
+
+    WHERE loaded_at >= (
+        SELECT COALESCE(
+            MAX(last_trade_loaded_at),
+            '-infinity'::TIMESTAMPTZ
+        )
+        FROM {{ this }}
+    )
+),
+
+{% endif %}
+
+minute_trades AS (
+    SELECT
+        t.product_id,
+        t.trade_id,
+        t.trade_time,
+        t.price,
+        t.size,
+        t.loaded_at,
+
+        DATE_TRUNC(
+            'minute', t.trade_time AT TIME ZONE 'UTC'
+        ) AS minute_start_utc
+
+    FROM {{ source('silver', 'trades') }} AS t
+
+    {% if is_incremental() %}
+
+    INNER JOIN changed_minutes AS c
+        ON t.product_id = c.product_id
+        AND DATE_TRUNC(
+            'minute', t.trade_time AT TIME ZONE 'UTC'
+        ) = c.minute_start_utc
+
+    {% endif %}
 ),
 
 aggregated AS (
@@ -31,7 +75,9 @@ aggregated AS (
 
         (ARRAY_AGG(
             price ORDER BY trade_time DESC, trade_id DESC
-        ))[1] AS close_price
+        ))[1] AS close_price,
+
+        MAX(loaded_at) AS last_trade_loaded_at
 
     FROM minute_trades
     GROUP BY product_id, minute_start_utc
@@ -54,6 +100,8 @@ SELECT
     low_price,
     close_price,
 
-    quote_volume / NULLIF(trading_volume, 0) AS vwap
+    quote_volume / NULLIF(trading_volume, 0) AS vwap,
+
+    last_trade_loaded_at
 
 FROM aggregated
