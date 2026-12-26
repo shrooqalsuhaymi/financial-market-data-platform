@@ -1,0 +1,11 @@
+name: financial_market
+version: '1.0.0'
+config-version: 2
+
+profile: financial_market
+
+model-paths: ["models"]
+
+models:
+  financial_market:
+    +materialized: table

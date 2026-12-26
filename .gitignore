@@ -7,3 +7,12 @@ __pycache__/
 
 # Environment variables and secrets
 .env
+
+.venv-dbt/
+
+# dbt
+analytics/target/
+analytics/logs/
+analytics/dbt_packages/
+analytics/.user.yml
+.venv-dbt/
