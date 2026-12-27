@@ -31,7 +31,7 @@ class TestIncrementalPipeline(unittest.TestCase):
 
         for name in [
             "get_watermark",
-            "extract_incremental",
+            "extract_next_window",
             "sync_product",
             "process_items",
             "advance_watermark"
@@ -46,7 +46,7 @@ class TestIncrementalPipeline(unittest.TestCase):
 
         self.mocks["get_watermark"].return_value = 100
 
-        self.mocks["extract_incremental"].return_value = (
+        self.mocks["extract_next_window"].return_value = (
             self.items, 105, 2
         )
 
@@ -113,7 +113,7 @@ class TestIncrementalPipeline(unittest.TestCase):
         self.mocks["advance_watermark"].assert_not_called()
 
     def test_no_new_data(self):
-        self.mocks["extract_incremental"].return_value = (
+        self.mocks["extract_next_window"].return_value = (
             [], 100, 1
         )
 

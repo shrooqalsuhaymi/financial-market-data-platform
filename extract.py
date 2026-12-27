@@ -154,6 +154,70 @@ def extract_trade_range(
 
 
 
+def extract_next_window(
+    url, limit, watermark, max_pages=100, max_trades=30000
+):
+    if not 1 <= limit <= 1000:
+        raise ValueError("Invalid page limit")
+
+    if watermark <= 0 or max_pages <= 0 or max_trades <= 0:
+        raise ValueError("Invalid extraction parameters")
+
+    window_size = min(max_trades, limit * max_pages - 1)
+
+    if window_size <= 0:
+        raise ValueError("Invalid window size")
+
+    latest_items, _ = extract(url, 1, None)
+
+    if not isinstance(latest_items, list) or len(latest_items) != 1:
+        raise RuntimeError("Unable to determine latest trade")
+
+    latest_id = latest_items[0].get("trade_id")
+
+    if type(latest_id) is not int or latest_id <= 0:
+        raise ValueError("Invalid latest trade ID")
+
+    if latest_id < watermark:
+        raise RuntimeError("Latest trade is behind watermark")
+
+    backlog = latest_id - watermark
+
+    print("Latest observed trade:", latest_id)
+    print("ID difference:", backlog)
+
+    if backlog == 0:
+        return [], watermark, 1
+
+    if backlog > window_size:
+        start_id = watermark + 1
+        end_id = watermark + window_size
+
+        print("Extraction mode: bounded catch-up")
+        print("Catch-up range:", start_id, end_id)
+
+        items, pages = extract_trade_range(
+            url, start_id, end_id, limit, max_pages
+        )
+
+        return items, end_id, pages + 1
+
+    print("Extraction mode: incremental")
+
+    items, proposed_watermark, pages = extract_incremental(
+        url, limit, watermark, max_pages
+    )
+
+    if len(items) != proposed_watermark - watermark:
+        raise RuntimeError("Missing trade IDs in incremental range")
+
+    if len(items) > window_size:
+        raise RuntimeError("Extraction window exceeded")
+
+    return items, proposed_watermark, pages + 1
+
+
+
 if __name__ == "__main__":
     ids = set()
     items, cursor, all_cursor = main(API_URL, page, limit, cursor, max_pages)

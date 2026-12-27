@@ -4,7 +4,7 @@
 
 This is my first hands-on data engineering project. My goal is to build a system to collect, store, process, and analyze financial market data.
 
-So far, I have completed data extraction, raw data storage, data transformation, analytical data modeling, and incremental processing.
+So far, I have completed data extraction, raw data storage, data transformation, analytical data modeling, incremental processing, and workflow orchestration.
 
 ## Data Source
 
@@ -36,12 +36,18 @@ I also added a separate control schema to manage pipeline state.
 | state.py | Reads and updates the pipeline watermark. |
 | backfill.py | Retrieves and processes historical trade ranges. |
 | main.py | Manages batch and incremental pipeline execution. |
+| orchestration/dags/financial_market_pipeline.py | Schedules and manages pipeline execution. |
+| orchestration/generate_secrets.py | Generates missing Airflow configuration secrets. |
 
 ## Infrastructure
 
-I used Docker Compose to run SeaweedFS and PostgreSQL.
+I used Docker Compose to run SeaweedFS, PostgreSQL, and Apache Airflow.
 
-Docker volumes keep the data after recreating the containers. I also pinned the SeaweedFS image using its digest.
+I separated the Airflow configuration into another Compose file to keep orchestration separate from the existing data infrastructure.
+
+I also used a separate PostgreSQL database for Airflow metadata.
+
+Docker volumes keep the data after recreating the containers. I pinned the SeaweedFS image using its digest.
 
 ## Data Storage
 
@@ -62,12 +68,25 @@ I chose trade ID as the watermark and stored the pipeline state in PostgreSQL.
 The pipeline:
 
 1. Reads the saved watermark.
-2. Extracts newer trades using cursor-based pagination.
-3. Divides the extracted records into batches of up to 3,000 trades.
-4. Processes the oldest batch first.
-5. Updates the watermark after each successful batch.
+2. Checks the latest available trade.
+3. Selects an extraction window.
+4. Divides the extracted records into batches of up to 3,000 trades.
+5. Processes the oldest batch first.
+6. Updates the watermark after each successful batch.
 
 If processing fails, the pipeline stops without advancing past the failed batch.
+
+## Bounded Catch-up
+
+While preparing the pipeline for automated execution, I found that more than 330,000 trade IDs had accumulated since the previous run.
+
+The existing extraction process had a page limit and could not reach the saved watermark in a single run.
+
+Instead of increasing the page limit, I implemented bounded catch-up using historical trade ranges.
+
+The pipeline currently processes up to 30,000 new trades per run and continues from the saved watermark during the next run.
+
+Unexpected gaps in trade IDs cause the extraction to stop.
 
 ## Historical Backfill
 
@@ -102,6 +121,27 @@ The fact table includes trade count, trading volume, quote volume, OHLC prices, 
 
 I also converted the fact model into an incremental model. It uses the load timestamp to identify affected minutes and recalculates their metrics when new or historical records arrive.
 
+## Workflow Orchestration
+
+I used Apache Airflow with LocalExecutor because it fits the current project size and local environment.
+
+The DAG contains two tasks:
+
+```
+ingest_incremental
+        |
+        v
+    build_gold
+```
+
+The first task extracts, stores, and processes new trades.
+
+The second task updates the analytical models and runs dbt data tests after successful ingestion.
+
+The DAG runs every five minutes and allows only one active run at a time.
+
+I configured task retries and execution timeouts to handle failures and prevent tasks from running indefinitely.
+
 ## Testing and Validation
 
 | Test | Result |
@@ -115,10 +155,15 @@ I also converted the fact model into an incremental model. It uses the load time
 | Incremental extraction | 8 unit tests passed |
 | Incremental pipeline | 6 unit tests passed |
 | Backfill extraction | 5 unit tests passed |
+| Extraction window selection | 6 unit tests passed |
 | Historical gap recovery | Passed |
 | Late-arriving data | Passed |
 | Recovery after checkpoint failure | Passed |
 | dbt data tests | 15/15 passed |
+| Manual DAG execution | Passed |
+| Scheduled DAG execution | Passed |
+| Airflow task retry and recovery | Passed |
+| Silver and Gold reconciliation | Passed |
 
 ## Results
 
@@ -126,21 +171,28 @@ I also converted the fact model into an incremental model. It uses the load time
 - Recovered 83,650 historical trades from four identified gaps.
 - Simulated a checkpoint failure after loading 3,000 trades and successfully resumed without inserting them again.
 - Updated historical minute-level metrics after receiving late-arriving data.
-- Reached 172,377 stored trades with no missing numeric trade IDs within the tested range.
+- Processed 30,000 trades in approximately 35.52 seconds using bounded catch-up.
+- Successfully tested manual and scheduled Airflow runs.
+- Simulated an Airflow task failure and verified successful recovery on the second attempt.
+- Reached 412,377 stored trades with no missing numeric trade IDs within the tested range.
+- Verified that the total trade count in Silver matched Gold.
 
 These results are based on local testing.
 
 ## Current Limitations
 
-- The pipeline is still executed manually.
 - Real-time streaming is not implemented yet.
-- Incremental extraction has a configurable page limit.
-- Concurrent pipeline execution has not been tested.
+- Large backlogs may require multiple scheduled runs.
+- Extraction currently relies on continuous numeric trade IDs.
+- Concurrent execution outside Airflow has not been tested.
 - Gold incremental processing assumes sequential loading and transformation.
+- Airflow authentication is configured for local development.
 - Complete historical market coverage has not been verified.
 - Performance has not been tested at production scale.
 
 ## How to Run
+
+### Initial Setup
 
 Install the Python dependencies in your virtual environment:
 
@@ -148,7 +200,7 @@ Install the Python dependencies in your virtual environment:
 python -m pip install -r requirements.txt
 ```
 
-Create a `.env` file using `.env.example` and set your credentials.
+Create a `.env` file using `.env.example` and set your database and storage credentials.
 
 Start the Docker containers:
 
@@ -182,6 +234,8 @@ docker compose exec -T postgres psql -U market_user -d financial_market -v ON_ER
 
 This sets the initial processing boundary. It does not guarantee historical completeness.
 
+### Manual Execution
+
 Run the incremental pipeline:
 
 ```powershell
@@ -201,6 +255,48 @@ Build the analytical models and run the tests:
 .\.venv-dbt\Scripts\python.exe -m dotenv -f .env run -- .\.venv-dbt\Scripts\dbt.exe build --project-dir analytics --profiles-dir analytics
 ```
 
+### Automated Execution with Airflow
+
+Complete the initial setup before starting Airflow.
+
+Generate the Airflow configuration secrets:
+
+```powershell
+python orchestration/generate_secrets.py
+```
+
+Build the Airflow image:
+
+```powershell
+docker compose -f compose.yaml -f compose.airflow.yaml build airflow-scheduler
+```
+
+Start the Airflow services:
+
+```powershell
+docker compose -f compose.yaml -f compose.airflow.yaml up -d
+```
+
+Open the Airflow interface at:
+
+```
+http://localhost:8080
+```
+
+Log in with the admin user. The generated password can be retrieved locally using:
+
+```powershell
+docker compose -f compose.yaml -f compose.airflow.yaml exec airflow-api-server cat /opt/airflow/config/passwords.json
+```
+
+Do not share the generated password.
+
+Enable `financial_market_pipeline` to start scheduled execution.
+
+Do not run the pipeline manually while an Airflow run is active.
+
+To stop automated execution, pause the DAG and wait for the active run to finish.
+
 ## Technologies
 
 - Python
@@ -210,13 +306,14 @@ Build the analytical models and run the tests:
 - SeaweedFS
 - Docker Compose
 - dbt
+- Apache Airflow
 - Git and GitHub
 
 ## Next Steps
 
-- Workflow orchestration using Apache Airflow.
 - Real-time streaming.
 - Monitoring and reliability improvements.
+- Testing, security, and deployment.
 - Financial data analysis and visualization.
 
 ## Project Status
@@ -224,7 +321,7 @@ Build the analytical models and run the tests:
 - [x] Data extraction and raw data storage
 - [x] Data modeling and transformation
 - [x] Incremental pipeline
-- [ ] Orchestration
+- [x] Orchestration
 - [ ] Real-time streaming
 - [ ] Reliability and monitoring
 - [ ] Testing, security, and deployment

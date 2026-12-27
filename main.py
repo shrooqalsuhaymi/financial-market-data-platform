@@ -2,7 +2,7 @@ import os
 import argparse
 from datetime import datetime, timezone
 
-from extract import extract_all, extract_incremental
+from extract import extract_all, extract_next_window
 from storage import (
     s3,
     generate_key,
@@ -96,10 +96,9 @@ def run_incremental(max_pages=100):
 
     print("Current watermark:", watermark)
 
-    items, proposed_watermark, pages = extract_incremental(
-        API_URL, limit, watermark, max_pages
-    )
-
+    items, proposed_watermark, pages = extract_next_window(
+    API_URL, limit, watermark, max_pages)
+    
     ingested_at = datetime.now(timezone.utc)
 
     print("New trades:", len(items))
