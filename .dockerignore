@@ -3,6 +3,7 @@
 !*.py
 !requirements.txt
 !requirements-dbt.txt
+!requirements-streaming.txt
 
 !sql/
 !sql/**
@@ -17,3 +18,11 @@
 
 !orchestration/
 !orchestration/Dockerfile
+
+!streaming/
+!streaming/Dockerfile
+!streaming/producer.py
+!streaming/consumer.py
+!streaming/archive_consumer.py
+!streaming/archive_storage.py
+!streaming/kafka_offsets.py
