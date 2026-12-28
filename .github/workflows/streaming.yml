@@ -1,0 +1,120 @@
+name: Financial Market Kafka Integration
+
+"on":
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kafka-integration:
+    name: Kafka Delivery, Recovery and Reconciliation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    env:
+      COMPOSE_PROJECT_NAME: market-stream-ci-${{ github.run_id }}-${{ github.run_attempt }}
+
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: "."
+
+      DB_HOST: "127.0.0.1"
+      DB_PORT: "5432"
+      DB_USER: "market_user"
+      DB_PASSWORD: "ci-test-password"
+      DB_NAME: "financial_market_ci"
+
+      S3_ENDPOINT: "http://127.0.0.1:8333"
+      S3_ACCESS_KEY: "ci-test-access"
+      S3_SECRET_KEY: "ci-test-secret"
+      S3_BUCKET: "raw-trades-stream-ci"
+
+      KAFKA_BOOTSTRAP_SERVERS: "127.0.0.1:9092"
+      AWS_EC2_METADATA_DISABLED: "true"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --only-binary=:all: \
+            -r requirements.txt \
+            -r requirements-streaming.txt
+
+          python -m pip check
+
+      - name: Validate Compose configuration
+        run: |
+          docker compose -f compose.yaml -f compose.streaming.yaml \
+            config --quiet
+
+      - name: Start isolated infrastructure
+        run: |
+          docker compose -f compose.yaml -f compose.streaming.yaml up \
+            -d --wait --wait-timeout 180 \
+            postgres seaweedfs kafka
+
+      - name: Initialize streaming schema
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          docker compose -f compose.yaml -f compose.streaming.yaml \
+            exec -T postgres psql \
+            -U "$DB_USER" \
+            -d "$DB_NAME" \
+            -v ON_ERROR_STOP=1 \
+            < sql/09_create_streaming_tables.sql
+
+      - name: Initialize Kafka topic
+        run: |
+          docker compose -f compose.yaml -f compose.streaming.yaml \
+            run --rm --no-deps kafka-topic-init
+
+      - name: Test delivery and crash recovery
+        run: python tests/verify_kafka_integration.py
+
+      - name: Collect infrastructure logs on failure
+        if: failure()
+        run: |
+          if [[ -f compose.yaml && -f compose.streaming.yaml ]]; then
+            docker compose -f compose.yaml -f compose.streaming.yaml \
+              logs --tail 100
+          fi
+
+      - name: Remove isolated test infrastructure
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ "${GITHUB_ACTIONS:-}" != "true" ]]; then
+            echo "Cleanup refused outside GitHub Actions"
+            exit 1
+          fi
+
+          if [[ "$COMPOSE_PROJECT_NAME" != market-stream-ci-* ]]; then
+            echo "Unexpected Compose project name"
+            exit 1
+          fi
+
+          if [[ -f compose.yaml && -f compose.streaming.yaml ]]; then
+            docker compose -f compose.yaml -f compose.streaming.yaml down \
+              --volumes \
+              --remove-orphans
+          fi
