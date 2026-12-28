@@ -1,0 +1,98 @@
+name: Financial Market CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression-tests:
+    name: Python 3.12 Regression Tests
+
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    env:
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+
+      DB_HOST: "127.0.0.1"
+      DB_PORT: "1"
+      DB_USER: "market_user"
+      DB_PASSWORD: "ci-placeholder"
+      DB_NAME: "financial_market"
+
+      S3_ENDPOINT: "http://127.0.0.1:1"
+      S3_ACCESS_KEY: "ci-placeholder"
+      S3_SECRET_KEY: "ci-placeholder"
+      S3_BUCKET: "raw-trades"
+
+      AWS_EC2_METADATA_DISABLED: "true"
+
+      KAFKA_BOOTSTRAP_SERVERS: "127.0.0.1:1"
+
+      MONITOR_DB_PASSWORD: "ci-placeholder"
+      AIRFLOW_MONITOR_URL: "http://127.0.0.1:1"
+      AIRFLOW_MONITOR_PASSWORD: "ci-placeholder"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --only-binary=:all: \
+            -r requirements.txt \
+            -r requirements-streaming.txt \
+            -r requirements-monitoring.txt
+
+      - name: Check dependencies
+        run: python -m pip check
+
+      - name: Run regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          tests=(
+            test_backfill_extraction.py
+            test_extraction_window.py
+            test_incremental_extraction.py
+            test_incremental_pipeline.py
+            test_extract_retry.py
+            test_pipeline_logging.py
+            test_streaming_offsets.py
+            test_kafka_monitoring.py
+            test_monitoring_exporter.py
+            test_airflow_monitoring.py
+            test_database_audit.py
+          )
+
+          for test in "${tests[@]}"; do
+            echo "::group::Testing $test"
+
+            python -m unittest discover \
+              -s tests \
+              -p "$test" \
+              -v
+
+            echo "::endgroup::"
+          done
+
+          echo "PASS: Regression tests"
