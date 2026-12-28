@@ -1,0 +1,278 @@
+name: Financial Market Security Audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/security.yml'
+      - '.dockerignore'
+      - 'compose*.yaml'
+      - 'requirements*.txt'
+      - '*.py'
+      - 'monitoring/**'
+      - 'orchestration/**'
+      - 'streaming/**'
+      - 'sql/**'
+      - 'analytics/**'
+
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/security.yml'
+      - '.dockerignore'
+      - 'compose*.yaml'
+      - 'requirements*.txt'
+      - '*.py'
+      - 'monitoring/**'
+      - 'orchestration/**'
+      - 'streaming/**'
+      - 'sql/**'
+      - 'analytics/**'
+
+  schedule:
+    - cron: '17 3 * * 1'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  image-audit:
+    name: Scan ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+
+      matrix:
+        include:
+          - name: streaming
+            image: 'financial-market-streaming:1.0'
+            dockerfile: streaming/Dockerfile
+
+          - name: monitoring
+            image: 'financial-market-monitoring:1.0'
+            dockerfile: monitoring/Dockerfile
+
+          - name: airflow
+            image: 'financial-market-airflow:3.4.1'
+            dockerfile: orchestration/Dockerfile
+
+          - name: postgres
+            image: 'postgres:17.4'
+            dockerfile: ''
+
+          - name: seaweedfs
+            image: 'chrislusf/seaweedfs@sha256:f26673b1a6c7545d8b68f70513ebe07b71d2c5d1173357039e5b679bcb5ea168'
+            dockerfile: ''
+
+          - name: kafka
+            image: 'apache/kafka:4.4.0'
+            dockerfile: ''
+
+          - name: prometheus
+            image: 'prom/prometheus@sha256:51c6c8c4b7866c76507995b1a16559e32ea8e96a75f77aba60d681ff40a973b9'
+            dockerfile: ''
+
+          - name: grafana
+            image: 'grafana/grafana@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7'
+            dockerfile: ''
+
+    env:
+      SCAN_IMAGE: ${{ matrix.image }}
+      DOCKERFILE: ${{ matrix.dockerfile }}
+      TRIVY_VERSION: '0.77.0'
+      TRIVY_DISABLE_TELEMETRY: 'true'
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Prepare image
+        run: |
+          set -euo pipefail
+
+          if [[ -n "$DOCKERFILE" ]]; then
+            docker build --pull --platform linux/amd64 \
+              --file "$DOCKERFILE" --tag "$SCAN_IMAGE" .
+          else
+            docker pull --platform linux/amd64 "$SCAN_IMAGE"
+          fi
+
+          report_dir="$RUNNER_TEMP/security-report"
+          mkdir -p "$report_dir"
+
+          {
+            printf 'Image: %s\n' "$SCAN_IMAGE"
+            printf 'Commit: %s\n' "$GITHUB_SHA"
+
+            docker image inspect "$SCAN_IMAGE" \
+              --format 'Image ID: {{.Id}}'
+
+            docker image inspect "$SCAN_IMAGE" \
+              --format 'Repo digests: {{json .RepoDigests}}'
+
+            docker image inspect "$SCAN_IMAGE" \
+              --format 'Platform: {{.Os}}/{{.Architecture}}'
+          } | tee "$report_dir/image-metadata.txt"
+
+      - name: Install and verify Trivy
+        run: |
+          set -euo pipefail
+
+          dir="$RUNNER_TEMP/trivy-bin"
+          mkdir -p "$dir"
+          cd "$dir"
+
+          base="https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}"
+          archive="trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          manifest="trivy_${TRIVY_VERSION}_checksums.txt"
+
+          curl -fsSL --retry 3 "$base/$manifest" -o "$manifest"
+
+          printf '%s  %s\n' \
+            '8bae635124385ea8e63dfbf5308ea30df8de6326a01be38368360b67de65977a' \
+            "$manifest" | sha256sum --check -
+
+          expected=$(awk -v f="$archive" '$2 == f || $2 == "*" f {print $1}' "$manifest")
+
+          [[ "$expected" =~ ^[[:xdigit:]]{64}$ ]]
+
+          curl -fsSL --retry 3 "$base/$archive" -o "$archive"
+
+          printf '%s  %s\n' "$expected" "$archive" | sha256sum --check -
+
+          tar -xzf "$archive" trivy
+
+          "$dir/trivy" --version
+
+          echo "$dir" >> "$GITHUB_PATH"
+
+      - name: Scan image vulnerabilities
+        run: |
+          set -euo pipefail
+
+          cd "$RUNNER_TEMP"
+          report_dir="$RUNNER_TEMP/security-report"
+
+          trivy image \
+            --image-src docker \
+            --scanners vuln \
+            --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
+            --ignorefile "" \
+            --no-progress \
+            --timeout 15m \
+            --exit-code 0 \
+            --format json \
+            --output "$report_dir/vulnerabilities.json" \
+            "$SCAN_IMAGE"
+
+          trivy --version > "$report_dir/scanner-version.txt"
+
+          trivy convert \
+            --format table \
+            --severity HIGH,CRITICAL \
+            --output "$report_dir/high-critical.txt" \
+            "$report_dir/vulnerabilities.json"
+
+      - name: Summarize scan findings
+        run: |
+          set -euo pipefail
+
+          python3 - <<'PY'
+          import json
+          import os
+          from collections import Counter
+          from pathlib import Path
+
+          report_dir = Path(os.environ['RUNNER_TEMP']) / 'security-report'
+
+          report = json.loads(
+              (report_dir / 'vulnerabilities.json').read_text()
+          )
+
+          results = report.get('Results') or []
+
+          if not results:
+              raise SystemExit(
+                  'Scan returned no recognized targets; review required'
+              )
+
+          findings = [
+              vuln
+              for target in results
+              for vuln in (target.get('Vulnerabilities') or [])
+          ]
+
+          counts = Counter(
+              v.get('Severity', 'UNKNOWN')
+              for v in findings
+          )
+
+          high_critical = [
+              v for v in findings
+              if v.get('Severity') in ('HIGH', 'CRITICAL')
+          ]
+
+          with_fix = sum(
+              bool(v.get('FixedVersion'))
+              for v in high_critical
+          )
+
+          lines = [
+              f"## Security audit: {os.environ['SCAN_IMAGE']}",
+              '',
+              'Inventory only: a successful scan is not a vulnerability-free result.',
+              '',
+              '| Severity | Findings |',
+              '| --- | ---: |',
+              *[f'| {s} | {counts[s]} |' for s in
+                ('CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'UNKNOWN')],
+              f'| Total | {len(findings)} |',
+              '',
+              f'High/Critical findings with a reported fix version: {with_fix}',
+              f'Recognized scan targets: {len(results)}',
+              '',
+              'See the uploaded JSON and High/Critical report for details.',
+          ]
+
+          summary = '\n'.join(lines) + '\n'
+
+          print(summary)
+
+          (report_dir / 'summary.md').write_text(
+              summary,
+              encoding='utf-8'
+          )
+
+          with open(
+              os.environ['GITHUB_STEP_SUMMARY'],
+              'a',
+              encoding='utf-8'
+          ) as f:
+              f.write(summary)
+
+          if high_critical:
+              print(
+                  f'::warning::{len(high_critical)} '
+                  'high/critical findings require review'
+              )
+          PY
+
+      - name: Upload security reports
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+
+        with:
+          name: security-${{ matrix.name }}
+          path: ${{ runner.temp }}/security-report/
+          retention-days: 14
+          if-no-files-found: error
