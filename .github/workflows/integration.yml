@@ -187,7 +187,8 @@ jobs:
             -v
 
       - name: Integration test summary
-        run: echo "PASS: All integration test suites"
+        run: |
+          echo "PASS: All integration test suites"
 
       - name: Collect infrastructure logs on failure
         if: failure()
