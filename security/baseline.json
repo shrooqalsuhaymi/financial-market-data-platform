@@ -1,0 +1,8827 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-12-28",
+  "policy": "Known findings retained for regression comparison, not accepted as production-safe.",
+  "key_fields": [
+    "target_class",
+    "target_type",
+    "target",
+    "package",
+    "installed_version",
+    "vulnerability_id",
+    "package_path",
+    "severity"
+  ],
+  "components": {
+    "airflow": {
+      "image": "financial-market-airflow:3.4.1",
+      "source": {
+        "commit": "e4837a0ad5df407ec0492f461c9dba4dc791d22f",
+        "trivy_version": "0.77.0",
+        "vulnerability_db_updated_at": "2026-12-28 13:15:19.495463687 +0000 UTC",
+        "report_sha256": "924069b17fd9dee0ceb66cd0390d074b8d4c3558d3ddc064b42f43a8855d4060"
+      },
+      "targets": [
+        [
+          "lang-pkgs",
+          "jar",
+          "Java"
+        ],
+        [
+          "lang-pkgs",
+          "node-pkg",
+          "Node.js"
+        ],
+        [
+          "lang-pkgs",
+          "python-pkg",
+          "Python"
+        ],
+        [
+          "lang-pkgs",
+          "rustbinary",
+          "home/airflow/.local/bin/uv"
+        ],
+        [
+          "lang-pkgs",
+          "rustbinary",
+          "home/airflow/.local/bin/uvx"
+        ],
+        [
+          "os-pkgs",
+          "debian",
+          "OS"
+        ]
+      ],
+      "severity_counts": {
+        "CRITICAL": 6,
+        "HIGH": 289,
+        "LOW": 594,
+        "MEDIUM": 974,
+        "UNKNOWN": 52
+      },
+      "findings": [
+        {
+          "key": [
+            "lang-pkgs",
+            "jar",
+            "Java",
+            "com.fasterxml.jackson.core:jackson-core",
+            "2.18.8",
+            "CVE-2026-89407",
+            "home/airflow/.local/lib/python3.12/site-packages/ray/jars/ray_dist.jar",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "jar",
+            "Java",
+            "com.fasterxml.jackson.core:jackson-core",
+            "2.18.8",
+            "CVE-2026-89425",
+            "home/airflow/.local/lib/python3.12/site-packages/ray/jars/ray_dist.jar",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "jar",
+            "Java",
+            "com.fasterxml.jackson.core:jackson-databind",
+            "2.18.8",
+            "CVE-2026-68497",
+            "home/airflow/.local/lib/python3.12/site-packages/ray/jars/ray_dist.jar",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "jar",
+            "Java",
+            "com.fasterxml.jackson.core:jackson-databind",
+            "2.18.8",
+            "CVE-2026-91776",
+            "home/airflow/.local/lib/python3.12/site-packages/ray/jars/ray_dist.jar",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "jar",
+            "Java",
+            "com.fasterxml.jackson.core:jackson-databind",
+            "2.18.8",
+            "CVE-2026-91777",
+            "home/airflow/.local/lib/python3.12/site-packages/ray/jars/ray_dist.jar",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "jar",
+            "Java",
+            "com.google.guava:guava",
+            "32.0.1-jre",
+            "CVE-2026-102554",
+            "home/airflow/.local/lib/python3.12/site-packages/ray/jars/ray_dist.jar",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "python-pkg",
+            "Python",
+            "setuptools",
+            "70.3.0",
+            "CVE-2025-47273",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "curl",
+            "8.14.1-2+deb13u7+dhi2",
+            "CVE-2026-12064",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "curl",
+            "8.14.1-2+deb13u7+dhi2",
+            "CVE-2026-8458",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "dirmngr",
+            "2.4.7-21+deb13u1+dhi5",
+            "CVE-2026-24882",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "dpkg",
+            "1.22.22+deb13u0+dhi3",
+            "CVE-2026-91094",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "git",
+            "1:2.47.3-0+deb13u1+dhi4",
+            "CVE-2026-105437",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "git",
+            "1:2.47.3-0+deb13u1+dhi4",
+            "CVE-2026-111760",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "git",
+            "1:2.47.3-0+deb13u1+dhi4",
+            "CVE-2026-114466",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "gnupg",
+            "2.4.7-21+deb13u1+dhi5",
+            "CVE-2026-24882",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "gnupg-l10n",
+            "2.4.7-21+deb13u1+dhi5",
+            "CVE-2026-24882",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "gnupg2",
+            "2.4.7-21+deb13u1+dhi5",
+            "CVE-2026-24882",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "gpg",
+            "2.4.7-21+deb13u1+dhi5",
+            "CVE-2026-24882",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "gpg-agent",
+            "2.4.7-21+deb13u1+dhi5",
+            "CVE-2026-24882",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "gpgconf",
+            "2.4.7-21+deb13u1+dhi5",
+            "CVE-2026-24882",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "gpgsm",
+            "2.4.7-21+deb13u1+dhi5",
+            "CVE-2026-24882",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "gpgv",
+            "2.4.7-21+deb13u1+dhi5",
+            "CVE-2026-24882",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "krb5-user",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-137717",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "krb5-user",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144713",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "krb5-user",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144715",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libacl1",
+            "2.3.2-2+deb13u0+dhi2",
+            "CVE-2026-54369",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libblkid1",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libblkid1",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libblkid1",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libblkid1",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libc-bin",
+            "2.41-12+deb13u6+dhi0",
+            "CVE-2026-146838",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libc-dev-bin",
+            "2.41-12+deb13u6+dhi0",
+            "CVE-2026-146838",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libc-l10n",
+            "2.41-12+deb13u6+dhi0",
+            "CVE-2026-146838",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libc6",
+            "2.41-12+deb13u6+dhi0",
+            "CVE-2026-146838",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libc6-dev",
+            "2.41-12+deb13u6+dhi0",
+            "CVE-2026-146838",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libcurl4t64",
+            "8.14.1-2+deb13u7+dhi2",
+            "CVE-2026-12064",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libcurl4t64",
+            "8.14.1-2+deb13u7+dhi2",
+            "CVE-2026-8458",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libexpat1",
+            "2.9.0-1~deb13u1+dhi5",
+            "CVE-2026-113351",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libexpat1",
+            "2.9.0-1~deb13u1+dhi5",
+            "CVE-2026-115506",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libexpat1",
+            "2.9.0-1~deb13u1+dhi5",
+            "CVE-2026-117610",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libexpat1",
+            "2.9.0-1~deb13u1+dhi5",
+            "CVE-2026-118370",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libexpat1",
+            "2.9.0-1~deb13u1+dhi5",
+            "CVE-2026-137992",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libexpat1-dev",
+            "2.9.0-1~deb13u1+dhi5",
+            "CVE-2026-113351",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libexpat1-dev",
+            "2.9.0-1~deb13u1+dhi5",
+            "CVE-2026-115506",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libexpat1-dev",
+            "2.9.0-1~deb13u1+dhi5",
+            "CVE-2026-117610",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libexpat1-dev",
+            "2.9.0-1~deb13u1+dhi5",
+            "CVE-2026-118370",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libexpat1-dev",
+            "2.9.0-1~deb13u1+dhi5",
+            "CVE-2026-137992",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-137717",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144713",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144715",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssrpc4t64",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-137717",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssrpc4t64",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144713",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssrpc4t64",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144715",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-137717",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144713",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144715",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkadm5clnt-mit12",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-137717",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkadm5clnt-mit12",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144713",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkadm5clnt-mit12",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144715",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkadm5srv-mit12",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-137717",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkadm5srv-mit12",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144713",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkadm5srv-mit12",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144715",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkdb5-10t64",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-137717",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkdb5-10t64",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144713",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkdb5-10t64",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144715",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-137717",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144713",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144715",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-137717",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144713",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.21.3-5+deb13u2+dhi1",
+            "CVE-2026-144715",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "liblastlog2-2",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "liblastlog2-2",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "liblastlog2-2",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "liblastlog2-2",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libmount1",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libmount1",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libmount1",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libmount1",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libncurses6",
+            "6.5+20250216-2+deb13u0+dhi6",
+            "CVE-2025-69720",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libncursesw6",
+            "6.5+20250216-2+deb13u0+dhi6",
+            "CVE-2025-69720",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libperl5.40",
+            "5.40.1-6+deb13u1+dhi4",
+            "CVE-2026-9538",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsmartcols1",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsmartcols1",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsmartcols1",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsmartcols1",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2+dhi6",
+            "CVE-2026-119373",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2+dhi6",
+            "CVE-2026-119374",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2+dhi6",
+            "CVE-2026-119379",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2+dhi6",
+            "CVE-2026-119586",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2+dhi6",
+            "CVE-2026-154739",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2+dhi6",
+            "CVE-2026-154740",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsystemd0",
+            "257.13-1~deb13u1+dhi2",
+            "CVE-2026-16742",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libtinfo6",
+            "6.5+20250216-2+deb13u0+dhi6",
+            "CVE-2025-69720",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libudev1",
+            "257.13-1~deb13u1+dhi2",
+            "CVE-2026-16742",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libuuid1",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libuuid1",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libuuid1",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libuuid1",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libxml2",
+            "2.12.7+dfsg+really2.9.14-2.1+deb13u3+dhi3",
+            "CVE-2026-6653",
+            "",
+            "CRITICAL"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libxml2",
+            "2.12.7+dfsg+really2.9.14-2.1+deb13u3+dhi3",
+            "CVE-2026-74860",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libxml2",
+            "2.12.7+dfsg+really2.9.14-2.1+deb13u3+dhi3",
+            "CVE-2026-86138",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libxml2",
+            "2.12.7+dfsg+really2.9.14-2.1+deb13u3+dhi3",
+            "CVE-2026-86140",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libxml2",
+            "2.12.7+dfsg+really2.9.14-2.1+deb13u3+dhi3",
+            "CVE-2026-86142",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libxml2",
+            "2.12.7+dfsg+really2.9.14-2.1+deb13u3+dhi3",
+            "CVE-2026-86143",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libxml2",
+            "2.12.7+dfsg+really2.9.14-2.1+deb13u3+dhi3",
+            "CVE-2026-86144",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2013-7445",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2019-19449",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2019-19814",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2021-3847",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2021-3864",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2024-21803",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2024-58015",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-0004",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-139082",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-139120",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-139706",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-139738",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-139795",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-142930",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-143060",
+            "",
+            "CRITICAL"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-143188",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-143230",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-143240",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-143286",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-143400",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-143470",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-143471",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-143483",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-143506",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-143579",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-143633",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-143661",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-143763",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-145924",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-145925",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-145930",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-145989",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146001",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146021",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146023",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146025",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146046",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146066",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146072",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146074",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146082",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146101",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146102",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146115",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146141",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146151",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146153",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146163",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146167",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146170",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146174",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146176",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146195",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146199",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146200",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146203",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146206",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146209",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146212",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146213",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146214",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146227",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146231",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146232",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146233",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146234",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146238",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146253",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146267",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146271",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146272",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146275",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146288",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146289",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146294",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146295",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146303",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146325",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146326",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146330",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146331",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146336",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146339",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146340",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146341",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146342",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146343",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146366",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146370",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146371",
+            "",
+            "CRITICAL"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146372",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146373",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146376",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146390",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146394",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-156717",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-156739",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-156755",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157363",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157367",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157382",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157400",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157425",
+            "",
+            "CRITICAL"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157440",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157441",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157451",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157452",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157453",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157454",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157455",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157469",
+            "",
+            "CRITICAL"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157480",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157481",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157490",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157494",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157495",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157503",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157508",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157513",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157527",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157529",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157530",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157541",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157545",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157551",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157552",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157561",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157562",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157566",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157574",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157576",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157585",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157594",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157596",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157597",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157598",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157599",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157600",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157603",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157606",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157612",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157637",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157638",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157639",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157643",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157651",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157659",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157664",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157671",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157678",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157680",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157692",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157697",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-23102",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-31568",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-46279",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-72042",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-89675",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-90315",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-98118",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-98364",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "locales",
+            "2.41-12+deb13u6+dhi0",
+            "CVE-2026-146838",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "login.defs",
+            "1:4.17.4-2+deb13u1+dhi0",
+            "CVE-2026-150246",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "ncurses-base",
+            "6.5+20250216-2+deb13u0+dhi6",
+            "CVE-2025-69720",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "ncurses-bin",
+            "6.5+20250216-2+deb13u0+dhi6",
+            "CVE-2025-69720",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "openssh-client",
+            "1:10.0p1-7+deb13u4+dhi3",
+            "CVE-2026-106553",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "openssh-client",
+            "1:10.0p1-7+deb13u4+dhi3",
+            "CVE-2026-106555",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "openssh-client",
+            "1:10.0p1-7+deb13u4+dhi3",
+            "CVE-2026-106583",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "openssh-client",
+            "1:10.0p1-7+deb13u4+dhi3",
+            "CVE-2026-59999",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "openssh-client",
+            "1:10.0p1-7+deb13u4+dhi3",
+            "CVE-2026-60000",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "openssh-client",
+            "1:10.0p1-7+deb13u4+dhi3",
+            "CVE-2026-60002",
+            "",
+            "CRITICAL"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "passwd",
+            "1:4.17.4-2+deb13u1+dhi0",
+            "CVE-2026-150246",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "perl",
+            "5.40.1-6+deb13u1+dhi4",
+            "CVE-2026-9538",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "perl-base",
+            "5.40.1-6+deb13u1+dhi4",
+            "CVE-2026-9538",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "perl-modules-5.40",
+            "5.40.1-6+deb13u1+dhi4",
+            "CVE-2026-9538",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "sqlite3",
+            "3.46.1-7+deb13u2+dhi6",
+            "CVE-2026-119373",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "sqlite3",
+            "3.46.1-7+deb13u2+dhi6",
+            "CVE-2026-119374",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "sqlite3",
+            "3.46.1-7+deb13u2+dhi6",
+            "CVE-2026-119379",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "sqlite3",
+            "3.46.1-7+deb13u2+dhi6",
+            "CVE-2026-119586",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "sqlite3",
+            "3.46.1-7+deb13u2+dhi6",
+            "CVE-2026-154739",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "sqlite3",
+            "3.46.1-7+deb13u2+dhi6",
+            "CVE-2026-154740",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "sudo",
+            "1.9.16p2-3+deb13u5+dhi0",
+            "CVE-2026-150135",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "util-linux",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "util-linux",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "util-linux",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "util-linux",
+            "2.41.5-0+deb13u1+dhi3",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "wget",
+            "1.25.0-2+deb13u0+dhi2",
+            "CVE-2026-58471",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "wget",
+            "1.25.0-2+deb13u0+dhi2",
+            "CVE-2026-58472",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        }
+      ]
+    },
+    "grafana": {
+      "image": "grafana/grafana@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7",
+      "source": {
+        "commit": "e4837a0ad5df407ec0492f461c9dba4dc791d22f",
+        "trivy_version": "0.77.0",
+        "vulnerability_db_updated_at": "2026-12-28 13:15:19.495463687 +0000 UTC",
+        "report_sha256": "d446f14c712c1d095cf63369f139bbcf70c1126a6998464fba899c055551e544"
+      },
+      "targets": [
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/share/grafana/bin/grafana"
+        ],
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/share/grafana/data/plugins-bundled/cloudwatch/gpx_grafana_cloudwatch_datasource_linux_amd64"
+        ],
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/share/grafana/data/plugins-bundled/elasticsearch/gpx_grafana_elasticsearch_datasource_linux_amd64"
+        ],
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/share/grafana/data/plugins-bundled/grafana-azure-monitor-datasource/gpx_grafana-azure-monitor-datasource_linux_amd64"
+        ],
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_amd64"
+        ],
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/share/grafana/data/plugins-bundled/grafana-pyroscope-datasource/gpx_grafana-pyroscope-datasource_linux_amd64"
+        ],
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/share/grafana/data/plugins-bundled/influxdb/gpx_grafana_influxdb_datasource_linux_amd64"
+        ],
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/share/grafana/data/plugins-bundled/jaeger/gpx_grafana-jaeger-datasource_linux_amd64"
+        ],
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64"
+        ],
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/share/grafana/data/plugins-bundled/mssql/gpx_grafana-mssql-datasource_linux_amd64"
+        ],
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/share/grafana/data/plugins-bundled/mysql/gpx_grafana-mysql-datasource_linux_amd64"
+        ],
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/share/grafana/data/plugins-bundled/opentsdb/gpx_grafana-opentsdb-datasource_linux_amd64"
+        ],
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/share/grafana/data/plugins-bundled/prometheus/gpx_grafana-prometheus-datasource_linux_amd64"
+        ],
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/share/grafana/data/plugins-bundled/stackdriver/gpx_grafana_cloudmonitoring_datasource_linux_amd64"
+        ],
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/share/grafana/data/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux_amd64"
+        ],
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/share/grafana/data/plugins-bundled/zipkin/gpx_grafana-zipkin-datasource_linux_amd64"
+        ],
+        [
+          "os-pkgs",
+          "alpine",
+          "OS"
+        ]
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 98,
+        "LOW": 13,
+        "MEDIUM": 58,
+        "UNKNOWN": 0
+      },
+      "findings": [
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/cloudwatch/gpx_grafana_cloudwatch_datasource_linux_amd64",
+            "golang.org/x/net",
+            "v0.62.0",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/cloudwatch/gpx_grafana_cloudwatch_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/cloudwatch/gpx_grafana_cloudwatch_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97048",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/cloudwatch/gpx_grafana_cloudwatch_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97049",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/cloudwatch/gpx_grafana_cloudwatch_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97050",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/cloudwatch/gpx_grafana_cloudwatch_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97053",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/grafana-azure-monitor-datasource/gpx_grafana-azure-monitor-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.4",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/grafana-azure-monitor-datasource/gpx_grafana-azure-monitor-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.4",
+            "CVE-2026-97048",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/grafana-azure-monitor-datasource/gpx_grafana-azure-monitor-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.4",
+            "CVE-2026-97049",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/grafana-azure-monitor-datasource/gpx_grafana-azure-monitor-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.4",
+            "CVE-2026-97050",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/grafana-azure-monitor-datasource/gpx_grafana-azure-monitor-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.4",
+            "CVE-2026-97053",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_amd64",
+            "golang.org/x/net",
+            "v0.63.0",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.4",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.4",
+            "CVE-2026-97048",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.4",
+            "CVE-2026-97049",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.4",
+            "CVE-2026-97050",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.4",
+            "CVE-2026-97053",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/grafana-pyroscope-datasource/gpx_grafana-pyroscope-datasource_linux_amd64",
+            "golang.org/x/net",
+            "v0.62.0",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/grafana-pyroscope-datasource/gpx_grafana-pyroscope-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/grafana-pyroscope-datasource/gpx_grafana-pyroscope-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97048",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/grafana-pyroscope-datasource/gpx_grafana-pyroscope-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97049",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/grafana-pyroscope-datasource/gpx_grafana-pyroscope-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97050",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/grafana-pyroscope-datasource/gpx_grafana-pyroscope-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97053",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/influxdb/gpx_grafana_influxdb_datasource_linux_amd64",
+            "golang.org/x/net",
+            "v0.63.0",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/influxdb/gpx_grafana_influxdb_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/influxdb/gpx_grafana_influxdb_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97048",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/influxdb/gpx_grafana_influxdb_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97049",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/influxdb/gpx_grafana_influxdb_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97050",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/influxdb/gpx_grafana_influxdb_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97053",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/jaeger/gpx_grafana-jaeger-datasource_linux_amd64",
+            "golang.org/x/net",
+            "v0.63.0",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/jaeger/gpx_grafana-jaeger-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/jaeger/gpx_grafana-jaeger-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97048",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/jaeger/gpx_grafana-jaeger-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97049",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/jaeger/gpx_grafana-jaeger-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97050",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/jaeger/gpx_grafana-jaeger-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97053",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64",
+            "golang.org/x/net",
+            "v0.63.0",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97048",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97049",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97050",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97053",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/mssql/gpx_grafana-mssql-datasource_linux_amd64",
+            "golang.org/x/net",
+            "v0.62.0",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/mssql/gpx_grafana-mssql-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/mssql/gpx_grafana-mssql-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97048",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/mssql/gpx_grafana-mssql-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97049",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/mssql/gpx_grafana-mssql-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97050",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/mssql/gpx_grafana-mssql-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97053",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/mysql/gpx_grafana-mysql-datasource_linux_amd64",
+            "golang.org/x/net",
+            "v0.62.0",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/mysql/gpx_grafana-mysql-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/mysql/gpx_grafana-mysql-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97048",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/mysql/gpx_grafana-mysql-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97049",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/mysql/gpx_grafana-mysql-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97050",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/mysql/gpx_grafana-mysql-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97053",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/opentsdb/gpx_grafana-opentsdb-datasource_linux_amd64",
+            "golang.org/x/net",
+            "v0.62.0",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/opentsdb/gpx_grafana-opentsdb-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/opentsdb/gpx_grafana-opentsdb-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97048",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/opentsdb/gpx_grafana-opentsdb-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97049",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/opentsdb/gpx_grafana-opentsdb-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97050",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/opentsdb/gpx_grafana-opentsdb-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97053",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/prometheus/gpx_grafana-prometheus-datasource_linux_amd64",
+            "golang.org/x/net",
+            "v0.63.0",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/prometheus/gpx_grafana-prometheus-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/prometheus/gpx_grafana-prometheus-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97048",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/prometheus/gpx_grafana-prometheus-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97049",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/prometheus/gpx_grafana-prometheus-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97050",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/prometheus/gpx_grafana-prometheus-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97053",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/stackdriver/gpx_grafana_cloudmonitoring_datasource_linux_amd64",
+            "golang.org/x/net",
+            "v0.63.0",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/stackdriver/gpx_grafana_cloudmonitoring_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/stackdriver/gpx_grafana_cloudmonitoring_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97048",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/stackdriver/gpx_grafana_cloudmonitoring_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97049",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/stackdriver/gpx_grafana_cloudmonitoring_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97050",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/stackdriver/gpx_grafana_cloudmonitoring_datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97053",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux_amd64",
+            "github.com/grafana/tempo",
+            "v1.5.1-0.20260910130453-bcfe9f230c1d",
+            "CVE-2026-21728",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux_amd64",
+            "github.com/grafana/tempo",
+            "v1.5.1-0.20260910130453-bcfe9f230c1d",
+            "CVE-2026-28377",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux_amd64",
+            "golang.org/x/net",
+            "v0.62.0",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97048",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97049",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97050",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97053",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/zipkin/gpx_grafana-zipkin-datasource_linux_amd64",
+            "golang.org/x/net",
+            "v0.62.0",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/zipkin/gpx_grafana-zipkin-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/zipkin/gpx_grafana-zipkin-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97048",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/zipkin/gpx_grafana-zipkin-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97049",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/zipkin/gpx_grafana-zipkin-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97050",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/share/grafana/data/plugins-bundled/zipkin/gpx_grafana-zipkin-datasource_linux_amd64",
+            "stdlib",
+            "v1.27.3",
+            "CVE-2026-97053",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "alpine",
+            "OS",
+            "busybox",
+            "1.37.0-r31",
+            "CVE-2026-124747",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "alpine",
+            "OS",
+            "busybox",
+            "1.37.0-r31",
+            "CVE-2026-140044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "alpine",
+            "OS",
+            "busybox",
+            "1.37.0-r31",
+            "CVE-2026-38754",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "alpine",
+            "OS",
+            "busybox-binsh",
+            "1.37.0-r31",
+            "CVE-2026-124747",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "alpine",
+            "OS",
+            "busybox-binsh",
+            "1.37.0-r31",
+            "CVE-2026-140044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "alpine",
+            "OS",
+            "busybox-binsh",
+            "1.37.0-r31",
+            "CVE-2026-38754",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "alpine",
+            "OS",
+            "libcrypto3",
+            "3.5.9-r0",
+            "CVE-2026-107494",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "alpine",
+            "OS",
+            "libcrypto3",
+            "3.5.9-r0",
+            "CVE-2026-124709",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "alpine",
+            "OS",
+            "libssl3",
+            "3.5.9-r0",
+            "CVE-2026-107494",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "alpine",
+            "OS",
+            "libssl3",
+            "3.5.9-r0",
+            "CVE-2026-124709",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "alpine",
+            "OS",
+            "ssl_client",
+            "1.37.0-r31",
+            "CVE-2026-124747",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "alpine",
+            "OS",
+            "ssl_client",
+            "1.37.0-r31",
+            "CVE-2026-140044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "alpine",
+            "OS",
+            "ssl_client",
+            "1.37.0-r31",
+            "CVE-2026-38754",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        }
+      ]
+    },
+    "kafka": {
+      "image": "financial-market-kafka:4.4.0-patched",
+      "source": {
+        "commit": "e4837a0ad5df407ec0492f461c9dba4dc791d22f",
+        "trivy_version": "0.77.0",
+        "vulnerability_db_updated_at": "2026-12-28 13:15:19.495463687 +0000 UTC",
+        "report_sha256": "0c941de8f1622123f8c6cef707775d4f47515ee32351cac1a690a61289aa27de"
+      },
+      "targets": [
+        [
+          "lang-pkgs",
+          "jar",
+          "Java"
+        ],
+        [
+          "os-pkgs",
+          "alpine",
+          "OS"
+        ]
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 4,
+        "LOW": 1,
+        "MEDIUM": 3,
+        "UNKNOWN": 0
+      },
+      "findings": [
+        {
+          "key": [
+            "lang-pkgs",
+            "jar",
+            "Java",
+            "at.yawk.lz4:lz4-java",
+            "1.11.2",
+            "CVE-2026-106451",
+            "opt/kafka/libs/lz4-java-1.11.2.jar",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "jar",
+            "Java",
+            "org.xerial.snappy:snappy-java",
+            "1.1.10.7",
+            "CVE-2026-108106",
+            "opt/kafka/libs/snappy-java-1.1.10.7.jar",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "jar",
+            "Java",
+            "org.xerial.snappy:snappy-java",
+            "1.1.10.7",
+            "CVE-2026-93451",
+            "opt/kafka/libs/snappy-java-1.1.10.7.jar",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "jar",
+            "Java",
+            "org.xerial.snappy:snappy-java",
+            "1.1.10.7",
+            "CVE-2026-93452",
+            "opt/kafka/libs/snappy-java-1.1.10.7.jar",
+            "HIGH"
+          ],
+          "count": 1
+        }
+      ]
+    },
+    "monitoring": {
+      "image": "financial-market-monitoring:1.0",
+      "source": {
+        "commit": "e4837a0ad5df407ec0492f461c9dba4dc791d22f",
+        "trivy_version": "0.77.0",
+        "vulnerability_db_updated_at": "2026-12-28 13:15:19.495463687 +0000 UTC",
+        "report_sha256": "bf6eeb7e1881431fb6b632f95c668dbef13ac8879819067b80e87567bebe78a9"
+      },
+      "targets": [
+        [
+          "lang-pkgs",
+          "python-pkg",
+          "Python"
+        ],
+        [
+          "os-pkgs",
+          "debian",
+          "OS"
+        ]
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 54,
+        "LOW": 69,
+        "MEDIUM": 84,
+        "UNKNOWN": 29
+      },
+      "findings": [
+        {
+          "key": [
+            "lang-pkgs",
+            "python-pkg",
+            "Python",
+            "setuptools",
+            "70.3.0",
+            "CVE-2025-47273",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "bsdutils",
+            "1:2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "bsdutils",
+            "1:2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "bsdutils",
+            "1:2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "bsdutils",
+            "1:2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "dpkg",
+            "1.22.22",
+            "CVE-2026-91094",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libacl1",
+            "2.3.2-2+b1",
+            "CVE-2026-54369",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libblkid1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libblkid1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libblkid1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libblkid1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libc-bin",
+            "2.41-12+deb13u6",
+            "CVE-2026-146838",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libc6",
+            "2.41-12+deb13u6",
+            "CVE-2026-146838",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "liblastlog2-2",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "liblastlog2-2",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "liblastlog2-2",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "liblastlog2-2",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libmount1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libmount1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libmount1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libmount1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libncursesw6",
+            "6.5+20250216-2",
+            "CVE-2025-69720",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsmartcols1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsmartcols1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsmartcols1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsmartcols1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2",
+            "CVE-2026-119373",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2",
+            "CVE-2026-119374",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2",
+            "CVE-2026-119379",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2",
+            "CVE-2026-119586",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2",
+            "CVE-2026-154739",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2",
+            "CVE-2026-154740",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsystemd0",
+            "257.13-1~deb13u1",
+            "CVE-2026-16742",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libtinfo6",
+            "6.5+20250216-2",
+            "CVE-2025-69720",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libudev1",
+            "257.13-1~deb13u1",
+            "CVE-2026-16742",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libuuid1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libuuid1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libuuid1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libuuid1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "login",
+            "1:4.16.0-2+really2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "login",
+            "1:4.16.0-2+really2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "login",
+            "1:4.16.0-2+really2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "login",
+            "1:4.16.0-2+really2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "mount",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "mount",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "mount",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "mount",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "ncurses-base",
+            "6.5+20250216-2",
+            "CVE-2025-69720",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "ncurses-bin",
+            "6.5+20250216-2",
+            "CVE-2025-69720",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "perl-base",
+            "5.40.1-6+deb13u1",
+            "CVE-2026-9538",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "util-linux",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "util-linux",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "util-linux",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "util-linux",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        }
+      ]
+    },
+    "postgres": {
+      "image": "postgres@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8",
+      "source": {
+        "commit": "e4837a0ad5df407ec0492f461c9dba4dc791d22f",
+        "trivy_version": "0.77.0",
+        "vulnerability_db_updated_at": "2026-12-28 13:15:19.495463687 +0000 UTC",
+        "report_sha256": "c4835c3d41fc497d40dac532aa229302077469a8f3a70c6c92e5875112554bd9"
+      },
+      "targets": [
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/local/bin/gosu"
+        ],
+        [
+          "os-pkgs",
+          "debian",
+          "OS"
+        ]
+      ],
+      "severity_counts": {
+        "CRITICAL": 4,
+        "HIGH": 131,
+        "LOW": 206,
+        "MEDIUM": 314,
+        "UNKNOWN": 34
+      },
+      "findings": [
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2025-61726",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2025-61729",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2025-68121",
+            "",
+            "CRITICAL"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-111943",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-25679",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-27145",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-32280",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-32281",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-32283",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-33811",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-33814",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-33818",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-39820",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-39821",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-39822",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-39836",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-42499",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-42504",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-56853",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-56858",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-56859",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-56860",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-56862",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-78667",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-78669",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-97031",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-97048",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-97049",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "usr/local/bin/gosu",
+            "stdlib",
+            "v1.24.6",
+            "CVE-2026-97053",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "dpkg",
+            "1.21.23",
+            "CVE-2026-91094",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "gzip",
+            "1.12-1",
+            "CVE-2026-41992",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libacl1",
+            "2.3.1-3",
+            "CVE-2026-54369",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libc-bin",
+            "2.36-9+deb12u15",
+            "CVE-2026-146838",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libc-l10n",
+            "2.36-9+deb12u15",
+            "CVE-2026-146838",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libc6",
+            "2.36-9+deb12u15",
+            "CVE-2026-146838",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libcryptsetup12",
+            "2:2.6.1-4~deb12u2",
+            "CVE-2026-154197",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-107364",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112315",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112316",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112317",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112318",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112319",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112320",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112321",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112322",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112323",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-118380",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-119079",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-137717",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-144713",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-144715",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-71199",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libgssapi-krb5-2",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-71200",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-107364",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112315",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112316",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112317",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112318",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112319",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112320",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112321",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112322",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112323",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-118380",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-119079",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-137717",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-144713",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-144715",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-71199",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libk5crypto3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-71200",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-107364",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112315",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112316",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112317",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112318",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112319",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112320",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112321",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112322",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112323",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-118380",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-119079",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-137717",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-144713",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-144715",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-71199",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5-3",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-71200",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-107364",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112315",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112316",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112317",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112318",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112319",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112320",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112321",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112322",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-112323",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-118380",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-119079",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-137717",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-144713",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-144715",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-71199",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libkrb5support0",
+            "1.20.1-2+deb12u5",
+            "CVE-2026-71200",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libldap-2.5-0",
+            "2.5.13+dfsg-5",
+            "CVE-2023-2953",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libncursesw6",
+            "6.4-4",
+            "CVE-2025-69720",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libperl5.36",
+            "5.36.0-7+deb12u4",
+            "CVE-2026-9538",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.40.1-2+deb12u2",
+            "CVE-2025-7458",
+            "",
+            "CRITICAL"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.40.1-2+deb12u2",
+            "CVE-2026-11822",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.40.1-2+deb12u2",
+            "CVE-2026-11824",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.40.1-2+deb12u2",
+            "CVE-2026-119373",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.40.1-2+deb12u2",
+            "CVE-2026-119379",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.40.1-2+deb12u2",
+            "CVE-2026-119586",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.40.1-2+deb12u2",
+            "CVE-2026-154739",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.40.1-2+deb12u2",
+            "CVE-2026-154740",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsystemd-shared",
+            "252.39-1~deb12u2",
+            "CVE-2026-16742",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsystemd0",
+            "252.39-1~deb12u2",
+            "CVE-2026-16742",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libtinfo6",
+            "6.4-4",
+            "CVE-2025-69720",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libudev1",
+            "252.39-1~deb12u2",
+            "CVE-2026-16742",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libxml2",
+            "2.9.14+dfsg-1.3~deb12u6",
+            "CVE-2026-6653",
+            "",
+            "CRITICAL"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libxml2",
+            "2.9.14+dfsg-1.3~deb12u6",
+            "CVE-2026-74860",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libxml2",
+            "2.9.14+dfsg-1.3~deb12u6",
+            "CVE-2026-86138",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libxml2",
+            "2.9.14+dfsg-1.3~deb12u6",
+            "CVE-2026-86140",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libxml2",
+            "2.9.14+dfsg-1.3~deb12u6",
+            "CVE-2026-86142",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libxml2",
+            "2.9.14+dfsg-1.3~deb12u6",
+            "CVE-2026-86143",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libxml2",
+            "2.9.14+dfsg-1.3~deb12u6",
+            "CVE-2026-86144",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "locales",
+            "2.36-9+deb12u15",
+            "CVE-2026-146838",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "ncurses-base",
+            "6.4-4",
+            "CVE-2025-69720",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "ncurses-bin",
+            "6.4-4",
+            "CVE-2025-69720",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "perl",
+            "5.36.0-7+deb12u4",
+            "CVE-2026-9538",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "perl-base",
+            "5.36.0-7+deb12u4",
+            "CVE-2026-9538",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "perl-modules-5.36",
+            "5.36.0-7+deb12u4",
+            "CVE-2026-9538",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "systemd",
+            "252.39-1~deb12u2",
+            "CVE-2026-16742",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "zlib1g",
+            "1:1.2.13.dfsg-1+deb12u1",
+            "CVE-2023-45853",
+            "",
+            "CRITICAL"
+          ],
+          "count": 1
+        }
+      ]
+    },
+    "prometheus": {
+      "image": "prom/prometheus@sha256:51c6c8c4b7866c76507995b1a16559e32ea8e96a75f77aba60d681ff40a973b9",
+      "source": {
+        "commit": "e4837a0ad5df407ec0492f461c9dba4dc791d22f",
+        "trivy_version": "0.77.0",
+        "vulnerability_db_updated_at": "2026-12-28 13:15:19.495463687 +0000 UTC",
+        "report_sha256": "173c9bc6fcf213a0c6098aa14b4fa00c3480f0a8cb87b58c831abf20c1286ab8"
+      },
+      "targets": [
+        [
+          "lang-pkgs",
+          "gobinary",
+          "bin/prometheus"
+        ],
+        [
+          "lang-pkgs",
+          "gobinary",
+          "bin/promtool"
+        ]
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 12,
+        "LOW": 0,
+        "MEDIUM": 4,
+        "UNKNOWN": 2
+      },
+      "findings": [
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "bin/prometheus",
+            "github.com/go-openapi/swag/yamlutils",
+            "v0.26.0",
+            "CVE-2026-85280",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "bin/prometheus",
+            "golang.org/x/net",
+            "v0.62.0",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "bin/prometheus",
+            "stdlib",
+            "v1.26.11",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "bin/prometheus",
+            "stdlib",
+            "v1.26.11",
+            "CVE-2026-97048",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "bin/prometheus",
+            "stdlib",
+            "v1.26.11",
+            "CVE-2026-97049",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "bin/prometheus",
+            "stdlib",
+            "v1.26.11",
+            "CVE-2026-97053",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "bin/promtool",
+            "github.com/go-openapi/swag/yamlutils",
+            "v0.26.0",
+            "CVE-2026-85280",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "bin/promtool",
+            "golang.org/x/net",
+            "v0.62.0",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "bin/promtool",
+            "stdlib",
+            "v1.26.11",
+            "CVE-2026-97044",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "bin/promtool",
+            "stdlib",
+            "v1.26.11",
+            "CVE-2026-97048",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "bin/promtool",
+            "stdlib",
+            "v1.26.11",
+            "CVE-2026-97049",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "lang-pkgs",
+            "gobinary",
+            "bin/promtool",
+            "stdlib",
+            "v1.26.11",
+            "CVE-2026-97053",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        }
+      ]
+    },
+    "seaweedfs": {
+      "image": "chrislusf/seaweedfs@sha256:99e4fa17c0e5e449e75faa67957a6216b4c342f9c5ab868474c25d5f028c3aef",
+      "source": {
+        "commit": "14d6d72317ab54561cb9acd19cdb6497863d15db",
+        "trivy_version": "0.77.0",
+        "vulnerability_db_updated_at": "2026-12-28 13:15:19.495463687 +0000 UTC",
+        "report_sha256": "b84703eccf3ff00292d8c8866a34330dc7d7b07e20712d70444a05808577386b"
+      },
+      "targets": [
+        [
+          "lang-pkgs",
+          "gobinary",
+          "usr/bin/weed"
+        ],
+        [
+          "os-pkgs",
+          "alpine",
+          "OS"
+        ]
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 0
+      },
+      "findings": []
+    },
+    "streaming": {
+      "image": "financial-market-streaming:1.0",
+      "source": {
+        "commit": "e4837a0ad5df407ec0492f461c9dba4dc791d22f",
+        "trivy_version": "0.77.0",
+        "vulnerability_db_updated_at": "2026-12-28 13:15:19.495463687 +0000 UTC",
+        "report_sha256": "96008b41e542e5ddac151fc0e084c3ce611c328e3d554c7a40af95d9c024ffaf"
+      },
+      "targets": [
+        [
+          "lang-pkgs",
+          "python-pkg",
+          "Python"
+        ],
+        [
+          "os-pkgs",
+          "debian",
+          "OS"
+        ]
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 54,
+        "LOW": 69,
+        "MEDIUM": 84,
+        "UNKNOWN": 29
+      },
+      "findings": [
+        {
+          "key": [
+            "lang-pkgs",
+            "python-pkg",
+            "Python",
+            "setuptools",
+            "70.3.0",
+            "CVE-2025-47273",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "bsdutils",
+            "1:2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "bsdutils",
+            "1:2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "bsdutils",
+            "1:2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "bsdutils",
+            "1:2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "dpkg",
+            "1.22.22",
+            "CVE-2026-91094",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libacl1",
+            "2.3.2-2+b1",
+            "CVE-2026-54369",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libblkid1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libblkid1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libblkid1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libblkid1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libc-bin",
+            "2.41-12+deb13u6",
+            "CVE-2026-146838",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libc6",
+            "2.41-12+deb13u6",
+            "CVE-2026-146838",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "liblastlog2-2",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "liblastlog2-2",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "liblastlog2-2",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "liblastlog2-2",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libmount1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libmount1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libmount1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libmount1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libncursesw6",
+            "6.5+20250216-2",
+            "CVE-2025-69720",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsmartcols1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsmartcols1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsmartcols1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsmartcols1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2",
+            "CVE-2026-119373",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2",
+            "CVE-2026-119374",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2",
+            "CVE-2026-119379",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2",
+            "CVE-2026-119586",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2",
+            "CVE-2026-154739",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsqlite3-0",
+            "3.46.1-7+deb13u2",
+            "CVE-2026-154740",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libsystemd0",
+            "257.13-1~deb13u1",
+            "CVE-2026-16742",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libtinfo6",
+            "6.5+20250216-2",
+            "CVE-2025-69720",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libudev1",
+            "257.13-1~deb13u1",
+            "CVE-2026-16742",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libuuid1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libuuid1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libuuid1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "libuuid1",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "login",
+            "1:4.16.0-2+really2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "login",
+            "1:4.16.0-2+really2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "login",
+            "1:4.16.0-2+really2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "login",
+            "1:4.16.0-2+really2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "mount",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "mount",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "mount",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "mount",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "ncurses-base",
+            "6.5+20250216-2",
+            "CVE-2025-69720",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "ncurses-bin",
+            "6.5+20250216-2",
+            "CVE-2025-69720",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "perl-base",
+            "5.40.1-6+deb13u1",
+            "CVE-2026-9538",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "util-linux",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-76642",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "util-linux",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78408",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "util-linux",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78409",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "util-linux",
+            "2.41.5-0+deb13u1",
+            "CVE-2026-78410",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        }
+      ]
+    }
+  }
+}
