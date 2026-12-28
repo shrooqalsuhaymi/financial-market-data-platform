@@ -4,6 +4,7 @@
 !requirements.txt
 !requirements-dbt.txt
 !requirements-streaming.txt
+!requirements-monitoring.txt
 
 !sql/
 !sql/**
@@ -26,3 +27,14 @@
 !streaming/archive_consumer.py
 !streaming/archive_storage.py
 !streaming/kafka_offsets.py
+
+!monitoring/
+!monitoring/Dockerfile
+!monitoring/__init__.py
+!monitoring/exporter.py
+!monitoring/kafka_metrics.py
+!monitoring/airflow_metrics.py
+!monitoring/database_audit.py
+!monitoring/queries/
+!monitoring/queries/pipeline_health.sql
+!monitoring/queries/database_audit.sql

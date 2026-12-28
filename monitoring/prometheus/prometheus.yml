@@ -1,0 +1,24 @@
+global:
+  scrape_interval: 30s
+  scrape_timeout: 5s
+  evaluation_interval: 30s
+
+storage:
+  tsdb:
+    retention:
+      time: 7d
+      size: 512MB
+
+rule_files:
+  - /etc/prometheus/rules/market_alerts.yml
+
+scrape_configs:
+  - job_name: market-exporter
+    static_configs:
+      - targets:
+          - monitoring-exporter:9108
+
+  - job_name: prometheus
+    static_configs:
+      - targets:
+          - localhost:9090

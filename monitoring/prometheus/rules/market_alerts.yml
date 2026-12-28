@@ -1,0 +1,324 @@
+groups:
+  - name: market_operations
+    interval: 30s
+
+    rules:
+
+      - record: market:collector_ready
+        expr: >-
+          (
+            (
+              market_monitor_collection_success{
+                job="market-exporter",
+                component=~"postgres|kafka"
+              } == 1
+              and on(job, instance, component)
+              (
+                time() -
+                market_monitor_last_success_timestamp_seconds{
+                  job="market-exporter",
+                  component=~"postgres|kafka"
+                } < 120
+              )
+            )
+            or
+            (
+              market_monitor_collection_success{
+                job="market-exporter",
+                component=~"coinbase|airflow"
+              } == 1
+              and on(job, instance, component)
+              (
+                time() -
+                market_monitor_last_success_timestamp_seconds{
+                  job="market-exporter",
+                  component=~"coinbase|airflow"
+                } < 180
+              )
+            )
+            or
+            (
+              market_monitor_collection_success{
+                job="market-exporter",
+                component="database_audit"
+              } == 1
+              and on(job, instance, component)
+              (
+                time() -
+                market_monitor_last_success_timestamp_seconds{
+                  job="market-exporter",
+                  component="database_audit"
+                } < 660
+              )
+            )
+          )
+          and on(job, instance)
+          (up{job="market-exporter"} == 1)
+
+      - alert: MarketExporterUnavailable
+        expr: >-
+          up{job="market-exporter"} == 0
+          or
+          absent(up{job="market-exporter"})
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Market exporter unavailable"
+          description: "Prometheus cannot scrape the market exporter."
+
+      - alert: MarketCollectorNotReady
+        expr: >-
+          (
+            market_monitor_collection_success{
+              job="market-exporter"
+            }
+            unless on(job, instance, component)
+            market:collector_ready
+          )
+          and on(job, instance)
+          (up{job="market-exporter"} == 1)
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Market collector not ready"
+          description: "A collector is failing or its last successful sample is stale."
+
+      - alert: MarketCollectorMissing
+        expr: >-
+          (
+            absent(market_monitor_collection_success{job="market-exporter",component="postgres"})
+            or
+            absent(market_monitor_collection_success{job="market-exporter",component="coinbase"})
+            or
+            absent(market_monitor_collection_success{job="market-exporter",component="kafka"})
+            or
+            absent(market_monitor_collection_success{job="market-exporter",component="airflow"})
+            or
+            absent(market_monitor_collection_success{job="market-exporter",component="database_audit"})
+          )
+          and on(job)
+          (up{job="market-exporter"} == 1)
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Expected collector metric missing"
+          description: "The exporter is reachable but an expected collector health metric is absent."
+
+      - alert: MarketCheckpointMissing
+        expr: >-
+          market_checkpoint_trade_missing{
+            job="market-exporter"
+          } == 1
+          and on(job, instance)
+          market:collector_ready{component="postgres"}
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Checkpoint trade missing"
+          description: "The committed watermark trade is missing from Silver."
+
+      - alert: MarketDataStale
+        expr: >-
+          (
+            (
+              time() -
+              market_silver_latest_trade_timestamp_seconds{
+                job="market-exporter"
+              } > 900
+            )
+            or
+            (
+              time() -
+              market_gold_latest_minute_timestamp_seconds{
+                job="market-exporter"
+              } > 900
+            )
+          )
+          and on(job, instance)
+          market:collector_ready{component="postgres"}
+          and on(job, instance)
+          market:collector_ready{component="coinbase"}
+          and on(job, instance, source, product_id)
+          (
+            time() -
+            market_source_latest_trade_timestamp_seconds{
+              job="market-exporter"
+            } < 180
+          )
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Market data stale"
+          description: "Silver or Gold data is more than 15 minutes old while the source remains active."
+
+      - alert: MarketWatermarkBacklogHigh
+        expr: >-
+          (
+            market_source_latest_trade_id{job="market-exporter"}
+            -
+            market_watermark_trade_id{job="market-exporter"}
+          ) > 30000
+          and on(job, instance)
+          market:collector_ready{component="postgres"}
+          and on(job, instance)
+          market:collector_ready{component="coinbase"}
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Watermark backlog high"
+          description: "The source-to-watermark trade ID difference exceeds 30000."
+
+      - alert: MarketAirflowUnhealthy
+        expr: >-
+          (
+            market_airflow_scheduler_healthy{
+              job="market-exporter"
+            } == 0
+            or
+            market_airflow_dag_processor_healthy{
+              job="market-exporter"
+            } == 0
+          )
+          and on(job, instance)
+          market:collector_ready{component="airflow"}
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Airflow component unhealthy"
+          description: "The Airflow scheduler or DAG processor is unhealthy."
+
+      - alert: MarketAirflowDAGPaused
+        expr: >-
+          market_airflow_dag_paused{
+            job="market-exporter"
+          } == 1
+          and on(job, instance)
+          market:collector_ready{component="airflow"}
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Market DAG paused"
+          description: "The financial market DAG has remained paused."
+
+      - alert: MarketAirflowLastRunFailed
+        expr: >-
+          market_airflow_last_completed_success{
+            job="market-exporter"
+          } == 0
+          and on(job, instance)
+          market:collector_ready{component="airflow"}
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Latest Airflow run failed"
+          description: "The latest completed financial market DAG run failed."
+
+      - alert: MarketAirflowNoRecentSuccess
+        expr: >-
+          (
+            (
+              time() -
+              market_airflow_last_success_timestamp_seconds{
+                job="market-exporter"
+              } > 900
+            )
+            or
+            (
+              market_airflow_last_success_timestamp_seconds{
+                job="market-exporter"
+              }
+              !=
+              market_airflow_last_success_timestamp_seconds{
+                job="market-exporter"
+              }
+            )
+          )
+          and on(job, instance)
+          market:collector_ready{component="airflow"}
+          and on(job, instance, dag_id)
+          (
+            market_airflow_dag_paused{
+              job="market-exporter"
+            } == 0
+          )
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "No recent successful Airflow run"
+          description: "The active market DAG has no successful completion within the expected window."
+
+      - alert: MarketKafkaOffsetRisk
+        expr: >-
+          (
+            market_kafka_offset_valid{
+              job="market-exporter"
+            } == 0
+            or
+            market_kafka_retention_risk{
+              job="market-exporter"
+            } == 1
+          )
+          and on(job, instance)
+          market:collector_ready{component="kafka"}
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Kafka offset recovery risk"
+          description: "A consumer group has an invalid offset or retention-related recovery risk."
+
+      - alert: MarketKafkaConsumerLagHigh
+        expr: >-
+          (
+            sum by (job, instance, consumer_group, topic) (
+              market_kafka_consumer_lag{
+                job="market-exporter"
+              }
+            ) > 5000
+          )
+          and on(job, instance)
+          market:collector_ready{component="kafka"}
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Kafka consumer lag high"
+          description: "A consumer group's total lag exceeds 5000 offsets."
+
+      - alert: MarketDataQualityGap
+        expr: >-
+          market_quality_recent_missing_ids{
+            job="market-exporter"
+          } > 0
+          and on(job, instance)
+          market:collector_ready{component="database_audit"}
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Trade ID gap detected"
+          description: "Missing trade IDs were detected in the recent completed range."
+
+      - alert: MarketQuarantineRecordsDetected
+        expr: >-
+          market_quality_quarantined_records_24h{
+            job="market-exporter"
+          } > 0
+          and on(job, instance)
+          market:collector_ready{component="database_audit"}
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Recently quarantined records detected"
+          description: "One or more records were quarantined during the last 24 hours."

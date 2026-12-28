@@ -1,0 +1,216 @@
+rule_files:
+  - /etc/prometheus/rules/market_alerts.yml
+
+evaluation_interval: 30s
+
+tests:
+
+  - name: Exporter outage and recovery
+
+    interval: 30s
+
+    input_series:
+      - series: 'up{job="market-exporter",instance="monitoring-exporter:9108"}'
+        values: '0+0x4 1+0x4'
+
+    alert_rule_test:
+
+      - eval_time: 30s
+        alertname: MarketExporterUnavailable
+        exp_alerts: []
+
+      - eval_time: 1m
+        alertname: MarketExporterUnavailable
+        exp_alerts:
+          - exp_labels:
+              job: market-exporter
+              instance: monitoring-exporter:9108
+              severity: critical
+            exp_annotations:
+              summary: "Market exporter unavailable"
+              description: "Prometheus cannot scrape the market exporter."
+
+      - eval_time: 3m
+        alertname: MarketExporterUnavailable
+        exp_alerts: []
+
+  - name: Collector failure and recovery
+
+    interval: 30s
+
+    input_series:
+      - series: 'up{job="market-exporter",instance="monitoring-exporter:9108"}'
+        values: '1+0x10'
+
+      - series: 'market_monitor_collection_success{job="market-exporter",instance="monitoring-exporter:9108",component="postgres"}'
+        values: '0+0x4 1+0x5'
+
+      - series: 'market_monitor_last_success_timestamp_seconds{job="market-exporter",instance="monitoring-exporter:9108",component="postgres"}'
+        values: '0+0x4 150+30x5'
+
+    alert_rule_test:
+
+      - eval_time: 1m
+        alertname: MarketCollectorNotReady
+        exp_alerts: []
+
+      - eval_time: 2m
+        alertname: MarketCollectorNotReady
+        exp_alerts:
+          - exp_labels:
+              job: market-exporter
+              instance: monitoring-exporter:9108
+              component: postgres
+              severity: warning
+            exp_annotations:
+              summary: "Market collector not ready"
+              description: "A collector is failing or its last successful sample is stale."
+
+      - eval_time: 3m
+        alertname: MarketCollectorNotReady
+        exp_alerts: []
+
+  - name: Sustained watermark backlog
+
+    interval: 30s
+
+    input_series:
+      - series: 'up{job="market-exporter",instance="monitoring-exporter:9108"}'
+        values: '1+0x14'
+
+      - series: 'market_monitor_collection_success{job="market-exporter",instance="monitoring-exporter:9108",component="postgres"}'
+        values: '1+0x14'
+
+      - series: 'market_monitor_collection_success{job="market-exporter",instance="monitoring-exporter:9108",component="coinbase"}'
+        values: '1+0x14'
+
+      - series: 'market_monitor_last_success_timestamp_seconds{job="market-exporter",instance="monitoring-exporter:9108",component="postgres"}'
+        values: '0+30x14'
+
+      - series: 'market_monitor_last_success_timestamp_seconds{job="market-exporter",instance="monitoring-exporter:9108",component="coinbase"}'
+        values: '0+30x14'
+
+      - series: 'market_source_latest_trade_id{job="market-exporter",instance="monitoring-exporter:9108",source="coinbase",product_id="BTC-USD"}'
+        values: '50000+0x14'
+
+      - series: 'market_watermark_trade_id{job="market-exporter",instance="monitoring-exporter:9108",source="coinbase",product_id="BTC-USD"}'
+        values: '1000+0x14'
+
+    alert_rule_test:
+
+      - eval_time: 4m30s
+        alertname: MarketWatermarkBacklogHigh
+        exp_alerts: []
+
+      - eval_time: 5m
+        alertname: MarketWatermarkBacklogHigh
+        exp_alerts:
+          - exp_labels:
+              job: market-exporter
+              instance: monitoring-exporter:9108
+              source: coinbase
+              product_id: BTC-USD
+              severity: warning
+            exp_annotations:
+              summary: "Watermark backlog high"
+              description: "The source-to-watermark trade ID difference exceeds 30000."
+
+  - name: Airflow run failure
+
+    interval: 30s
+
+    input_series:
+      - series: 'up{job="market-exporter",instance="monitoring-exporter:9108"}'
+        values: '1+0x6'
+
+      - series: 'market_monitor_collection_success{job="market-exporter",instance="monitoring-exporter:9108",component="airflow"}'
+        values: '1+0x6'
+
+      - series: 'market_monitor_last_success_timestamp_seconds{job="market-exporter",instance="monitoring-exporter:9108",component="airflow"}'
+        values: '0+30x6'
+
+      - series: 'market_airflow_last_completed_success{job="market-exporter",instance="monitoring-exporter:9108",dag_id="financial_market_pipeline"}'
+        values: '0+0x4 1+0x1'
+
+    alert_rule_test:
+
+      - eval_time: 1m
+        alertname: MarketAirflowLastRunFailed
+        exp_alerts:
+          - exp_labels:
+              job: market-exporter
+              instance: monitoring-exporter:9108
+              dag_id: financial_market_pipeline
+              severity: warning
+            exp_annotations:
+              summary: "Latest Airflow run failed"
+              description: "The latest completed financial market DAG run failed."
+
+      - eval_time: 3m
+        alertname: MarketAirflowLastRunFailed
+        exp_alerts: []
+
+  - name: Kafka invalid offsets
+
+    interval: 30s
+
+    input_series:
+      - series: 'up{job="market-exporter",instance="monitoring-exporter:9108"}'
+        values: '1+0x6'
+
+      - series: 'market_monitor_collection_success{job="market-exporter",instance="monitoring-exporter:9108",component="kafka"}'
+        values: '1+0x6'
+
+      - series: 'market_monitor_last_success_timestamp_seconds{job="market-exporter",instance="monitoring-exporter:9108",component="kafka"}'
+        values: '0+30x6'
+
+      - series: 'market_kafka_offset_valid{job="market-exporter",instance="monitoring-exporter:9108",consumer_group="coinbase-live-postgres-v1",topic="coinbase.market.events",partition="0"}'
+        values: '0+0x6'
+
+    alert_rule_test:
+
+      - eval_time: 1m
+        alertname: MarketKafkaOffsetRisk
+        exp_alerts:
+          - exp_labels:
+              job: market-exporter
+              instance: monitoring-exporter:9108
+              consumer_group: coinbase-live-postgres-v1
+              topic: coinbase.market.events
+              partition: "0"
+              severity: critical
+            exp_annotations:
+              summary: "Kafka offset recovery risk"
+              description: "A consumer group has an invalid offset or retention-related recovery risk."
+
+  - name: Quality gap with healthy audit
+
+    interval: 30s
+
+    input_series:
+      - series: 'up{job="market-exporter",instance="monitoring-exporter:9108"}'
+        values: '1+0x6'
+
+      - series: 'market_monitor_collection_success{job="market-exporter",instance="monitoring-exporter:9108",component="database_audit"}'
+        values: '1+0x6'
+
+      - series: 'market_monitor_last_success_timestamp_seconds{job="market-exporter",instance="monitoring-exporter:9108",component="database_audit"}'
+        values: '0+30x6'
+
+      - series: 'market_quality_recent_missing_ids{job="market-exporter",instance="monitoring-exporter:9108",source="coinbase",product_id="BTC-USD"}'
+        values: '3+0x6'
+
+    alert_rule_test:
+
+      - eval_time: 1m
+        alertname: MarketDataQualityGap
+        exp_alerts:
+          - exp_labels:
+              job: market-exporter
+              instance: monitoring-exporter:9108
+              source: coinbase
+              product_id: BTC-USD
+              severity: critical
+            exp_annotations:
+              summary: "Trade ID gap detected"
+              description: "Missing trade IDs were detected in the recent completed range."
