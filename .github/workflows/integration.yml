@@ -1,6 +1,6 @@
 name: Financial Market Integration Tests
 
-on:
+"on":
   push:
     branches:
       - main
@@ -74,7 +74,20 @@ jobs:
         run: |
           set -euo pipefail
 
-          for file in sql/[0-9][0-9]_*.sql; do
+          schema_files=(
+            sql/01_create_schemas.sql
+            sql/02_create_silver_tables.sql
+            sql/03_create_staging_tables.sql
+            sql/04_create_staging_views.sql
+            sql/05_create_quarantine_table.sql
+            sql/06_create_dedup_views.sql
+            sql/08_create_pipeline_state.sql
+            sql/09_create_streaming_tables.sql
+            sql/10_create_streaming_gap_views.sql
+            sql/11_create_live_trades_views.sql
+          )
+
+          for file in "${schema_files[@]}"; do
             echo "::group::Applying $file"
 
             docker compose -f compose.yaml exec -T postgres \
@@ -193,7 +206,9 @@ jobs:
       - name: Collect infrastructure logs on failure
         if: failure()
         run: |
-          docker compose -f compose.yaml logs --tail 100
+          if [[ -f compose.yaml ]]; then
+            docker compose -f compose.yaml logs --tail 100
+          fi
 
       - name: Remove isolated test infrastructure
         if: always()
