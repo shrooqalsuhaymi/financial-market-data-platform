@@ -14,12 +14,27 @@ permissions:
 
 jobs:
   kafka-integration:
-    name: Kafka Delivery, Recovery and Reconciliation
+    name: Kafka Delivery, Recovery and Reconciliation (${{ matrix.variant }})
     runs-on: ubuntu-24.04
     timeout-minutes: 20
 
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: baseline
+            compose_files: "compose.yaml:compose.streaming.yaml"
+            image: "apache/kafka:4.4.0"
+
+          - variant: candidate
+            compose_files: "compose.yaml:compose.streaming.yaml:tests/compose.kafka-candidate.yaml"
+            image: "financial-market-kafka:4.4.0-candidate"
+
     env:
-      COMPOSE_PROJECT_NAME: market-stream-ci-${{ github.run_id }}-${{ github.run_attempt }}
+      COMPOSE_PROJECT_NAME: market-stream-ci-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.variant }}
+      COMPOSE_FILE: "${{ matrix.compose_files }}"
+      EXPECTED_KAFKA_IMAGE: "${{ matrix.image }}"
+      KAFKA_VARIANT: "${{ matrix.variant }}"
 
       PYTHONUNBUFFERED: "1"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -58,24 +73,76 @@ jobs:
 
           python -m pip check
 
-      - name: Validate Compose configuration
+      - name: Build Kafka candidate
+        if: matrix.variant == 'candidate'
+        shell: bash
         run: |
-          docker compose -f compose.yaml -f compose.streaming.yaml \
-            config --quiet
+          set -euo pipefail
+
+          docker build --pull --platform linux/amd64 \
+            --file streaming/kafka.Dockerfile \
+            --tag "$EXPECTED_KAFKA_IMAGE" .
+
+      - name: Validate Compose configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          docker compose config --quiet
+
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+
+          config = json.loads(
+              subprocess.check_output(
+                  ["docker", "compose", "config", "--format", "json"],
+                  text=True,
+              )
+          )
+
+          expected = os.environ["EXPECTED_KAFKA_IMAGE"]
+
+          for name in ("kafka-init", "kafka", "kafka-topic-init"):
+              actual = config["services"][name]["image"]
+
+              if actual != expected:
+                  raise SystemExit(f"Unexpected image for {name}: {actual}")
+
+              print(f"PASS: {name}: {actual}")
+          PY
 
       - name: Start isolated infrastructure
         run: |
-          docker compose -f compose.yaml -f compose.streaming.yaml up \
+          docker compose up \
             -d --wait --wait-timeout 180 \
             postgres seaweedfs kafka
+
+      - name: Verify running Kafka image
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          container=$(docker compose ps -q kafka)
+          [[ -n "$container" ]]
+
+          expected=$(docker image inspect \
+            --format '{{.Id}}' "$EXPECTED_KAFKA_IMAGE")
+
+          actual=$(docker inspect \
+            --format '{{.Image}}' "$container")
+
+          [[ "$expected" == "$actual" ]]
+
+          echo "PASS: Expected Kafka image is running"
 
       - name: Initialize streaming schema
         shell: bash
         run: |
           set -euo pipefail
 
-          docker compose -f compose.yaml -f compose.streaming.yaml \
-            exec -T postgres psql \
+          docker compose exec -T postgres psql \
             -U "$DB_USER" \
             -d "$DB_NAME" \
             -v ON_ERROR_STOP=1 \
@@ -83,8 +150,7 @@ jobs:
 
       - name: Initialize Kafka topic
         run: |
-          docker compose -f compose.yaml -f compose.streaming.yaml \
-            run --rm --no-deps kafka-topic-init
+          docker compose run --rm --no-deps kafka-topic-init
 
       - name: Test delivery and crash recovery
         run: python tests/verify_kafka_integration.py
@@ -93,8 +159,7 @@ jobs:
         if: failure()
         run: |
           if [[ -f compose.yaml && -f compose.streaming.yaml ]]; then
-            docker compose -f compose.yaml -f compose.streaming.yaml \
-              logs --tail 100
+            docker compose logs --tail 100
           fi
 
       - name: Remove isolated test infrastructure
@@ -108,13 +173,15 @@ jobs:
             exit 1
           fi
 
-          if [[ "$COMPOSE_PROJECT_NAME" != market-stream-ci-* ]]; then
+          expected="market-stream-ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${KAFKA_VARIANT}"
+
+          if [[ "$COMPOSE_PROJECT_NAME" != "$expected" ]]; then
             echo "Unexpected Compose project name"
             exit 1
           fi
 
           if [[ -f compose.yaml && -f compose.streaming.yaml ]]; then
-            docker compose -f compose.yaml -f compose.streaming.yaml down \
+            docker compose down \
               --volumes \
               --remove-orphans
           fi

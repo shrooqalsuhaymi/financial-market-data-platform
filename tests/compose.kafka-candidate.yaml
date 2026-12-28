@@ -1,0 +1,12 @@
+services:
+  kafka-init:
+    image: financial-market-kafka:4.4.0-candidate
+    pull_policy: never
+
+  kafka:
+    image: financial-market-kafka:4.4.0-candidate
+    pull_policy: never
+
+  kafka-topic-init:
+    image: financial-market-kafka:4.4.0-candidate
+    pull_policy: never
