@@ -14,8 +14,12 @@ COPY requirements.txt requirements-streaming.txt ./
 
 RUN python -m pip install --no-cache-dir \
     --only-binary=:all: \
-    -r requirements.txt \
-    -r requirements-streaming.txt
+    --upgrade "pip==26.3.1" \
+    && python -m pip install --no-cache-dir \
+       --only-binary=:all: \
+       -r requirements.txt \
+       -r requirements-streaming.txt \
+    && python -m pip check
 
 COPY --chown=10001:10001 database.py storage.py ./
 
