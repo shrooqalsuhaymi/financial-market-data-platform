@@ -65,6 +65,10 @@ jobs:
             image: 'postgres:17.4'
             dockerfile: ''
 
+          - name: postgres-candidate
+            image: 'postgres@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8'
+            dockerfile: ''
+
           - name: seaweedfs
             image: 'chrislusf/seaweedfs@sha256:f26673b1a6c7545d8b68f70513ebe07b71d2c5d1173357039e5b679bcb5ea168'
             dockerfile: ''
