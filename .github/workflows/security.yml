@@ -70,11 +70,7 @@ jobs:
             dockerfile: ''
 
           - name: kafka
-            image: 'apache/kafka:4.4.0'
-            dockerfile: ''
-
-          - name: kafka-candidate
-            image: 'financial-market-kafka:4.4.0-candidate'
+            image: 'financial-market-kafka:4.4.0-patched'
             dockerfile: streaming/kafka.Dockerfile
 
           - name: prometheus

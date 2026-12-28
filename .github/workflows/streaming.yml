@@ -23,12 +23,12 @@ jobs:
       matrix:
         include:
           - variant: baseline
-            compose_files: "compose.yaml:compose.streaming.yaml"
-            image: "apache/kafka:4.4.0"
+            compose_files: "compose.yaml:compose.streaming.yaml:tests/compose.kafka-baseline.yaml"
+            image: "apache/kafka@sha256:833b867a9585a141da455dc2b57431c65cbccb27f11c91f694444cca9f777e0f"
 
           - variant: candidate
-            compose_files: "compose.yaml:compose.streaming.yaml:tests/compose.kafka-candidate.yaml"
-            image: "financial-market-kafka:4.4.0-candidate"
+            compose_files: "compose.yaml:compose.streaming.yaml"
+            image: "financial-market-kafka:4.4.0-patched"
 
     env:
       COMPOSE_PROJECT_NAME: market-stream-ci-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.variant }}
@@ -73,6 +73,10 @@ jobs:
 
           python -m pip check
 
+      - name: Pull pinned Kafka baseline
+        if: matrix.variant == 'baseline'
+        run: docker pull --platform linux/amd64 "$EXPECTED_KAFKA_IMAGE"
+
       - name: Build Kafka candidate
         if: matrix.variant == 'candidate'
         shell: bash
@@ -115,7 +119,7 @@ jobs:
 
       - name: Start isolated infrastructure
         run: |
-          docker compose up \
+          docker compose up --no-build \
             -d --wait --wait-timeout 180 \
             postgres seaweedfs kafka
 

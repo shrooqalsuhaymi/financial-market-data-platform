@@ -21,7 +21,8 @@ services:
 
   kafka-init:
 
-    image: apache/kafka:4.4.0
+    image: financial-market-kafka:4.4.0-patched
+    pull_policy: never
     user: "0:0"
     restart: "no"
 
@@ -36,7 +37,11 @@ services:
 
   kafka:
 
-    image: apache/kafka:4.4.0
+    image: financial-market-kafka:4.4.0-patched
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: streaming/kafka.Dockerfile
     restart: unless-stopped
     mem_limit: 2g
 
@@ -85,7 +90,8 @@ services:
 
   kafka-topic-init:
 
-    image: apache/kafka:4.4.0
+    image: financial-market-kafka:4.4.0-patched
+    pull_policy: never
     restart: "no"
 
     environment:
