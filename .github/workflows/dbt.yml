@@ -1,0 +1,130 @@
+name: Financial Market dbt Integration
+
+"on":
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dbt-integration:
+    name: Gold Initial, Incremental and Replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:17.4
+        env:
+          POSTGRES_USER: market_user
+          POSTGRES_PASSWORD: ci-test-password
+          POSTGRES_DB: financial_market_ci
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U market_user -d financial_market_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+
+    env:
+      DB_HOST: "127.0.0.1"
+      DB_USER: "market_user"
+      DB_PASSWORD: "ci-test-password"
+      DB_NAME: "financial_market_ci"
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+
+      - name: Install dbt dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python -m venv "$RUNNER_TEMP/dbt-venv"
+
+          "$RUNNER_TEMP/dbt-venv/bin/python" -m pip install \
+            -r requirements-dbt.txt
+
+          "$RUNNER_TEMP/dbt-venv/bin/python" -m pip check
+
+      - name: Run dbt integration scenarios
+        shell: bash
+        env:
+          DB_PORT: ${{ job.services.postgres.ports[5432] }}
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+
+          DBT="$RUNNER_TEMP/dbt-venv/bin/dbt"
+
+          psql_ci() {
+            docker exec -i "$PG_CONTAINER" psql \
+              -X -U "$DB_USER" -d "$DB_NAME" \
+              -v ON_ERROR_STOP=1 "$@"
+          }
+
+          dbt_build() {
+            "$DBT" build \
+              --project-dir analytics \
+              --profiles-dir analytics
+          }
+
+          fact_oid() {
+            psql_ci -Atc "SELECT 'gold.fact_market_minute'::regclass::oid"
+          }
+
+          echo "::group::Initialize database"
+          psql_ci < sql/01_create_schemas.sql
+          psql_ci < sql/02_create_silver_tables.sql
+          echo "::endgroup::"
+
+          echo "::group::Initial build"
+          psql_ci < tests/fixtures/dbt_initial.sql
+          dbt_build
+          psql_ci -v late_arrival=false < tests/test_dbt_gold.sql
+
+          initial_oid="$(fact_oid)"
+          [[ "$initial_oid" =~ ^[0-9]+$ ]]
+
+          echo "::endgroup::"
+
+          echo "::group::Late-arriving data"
+          psql_ci < tests/fixtures/dbt_late.sql
+          dbt_build
+          psql_ci -v late_arrival=true < tests/test_dbt_gold.sql
+
+          if [[ "$(fact_oid)" != "$initial_oid" ]]; then
+            echo "FAIL: Fact table was rebuilt instead of updated"
+            exit 1
+          fi
+
+          echo "::endgroup::"
+
+          echo "::group::Idempotent replay"
+          dbt_build
+          psql_ci -v late_arrival=true < tests/test_dbt_gold.sql
+
+          if [[ "$(fact_oid)" != "$initial_oid" ]]; then
+            echo "FAIL: Fact table identity changed during replay"
+            exit 1
+          fi
+
+          echo "::endgroup::"
+
+          echo "PASS: All dbt integration scenarios"
