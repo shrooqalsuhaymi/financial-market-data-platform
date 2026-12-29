@@ -16,10 +16,10 @@
     "airflow": {
       "image": "financial-market-airflow:3.4.1",
       "source": {
-        "commit": "e4837a0ad5df407ec0492f461c9dba4dc791d22f",
+        "commit": "ea0def63f6ab7686062485094dce9f2868899c72",
         "trivy_version": "0.77.0",
-        "vulnerability_db_updated_at": "2026-12-28 13:15:19.495463687 +0000 UTC",
-        "report_sha256": "924069b17fd9dee0ceb66cd0390d074b8d4c3558d3ddc064b42f43a8855d4060"
+        "vulnerability_db_updated_at": "2026-12-29 07:14:17.871466528 +0000 UTC",
+        "report_sha256": "35ead5574d3972d2358b75d88d57ad69b2600041e63f6d1d3ae76f76a0019130"
       },
       "targets": [
         [
@@ -54,11 +54,11 @@
         ]
       ],
       "severity_counts": {
-        "CRITICAL": 6,
-        "HIGH": 289,
-        "LOW": 594,
-        "MEDIUM": 974,
-        "UNKNOWN": 52
+        "CRITICAL": 5,
+        "HIGH": 292,
+        "LOW": 597,
+        "MEDIUM": 969,
+        "UNKNOWN": 82
       },
       "findings": [
         {
@@ -2668,6 +2668,19 @@
             "OS",
             "linux-libc-dev",
             "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-146388",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
             "CVE-2026-146390",
             "",
             "HIGH"
@@ -2787,7 +2800,7 @@
             "6.12.121-1+deb13u0+dhi0",
             "CVE-2026-157425",
             "",
-            "CRITICAL"
+            "HIGH"
           ],
           "count": 1
         },
@@ -3319,6 +3332,19 @@
             "linux-libc-dev",
             "6.12.121-1+deb13u0+dhi0",
             "CVE-2026-157639",
+            "",
+            "HIGH"
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "os-pkgs",
+            "debian",
+            "OS",
+            "linux-libc-dev",
+            "6.12.121-1+deb13u0+dhi0",
+            "CVE-2026-157642",
             "",
             "HIGH"
           ],

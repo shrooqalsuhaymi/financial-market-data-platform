@@ -1,10 +1,10 @@
 # Container security audit and regression gate
 
-**Review snapshot:** 2026-12-28. This is a local-development/portfolio security milestone, not a certification of production readiness.
+**Initial review snapshot:** 2026-12-28. This is a local-development/portfolio security milestone, not a certification of production readiness.
 
 ## Scope and evidence
 
-Eight images are covered by the existing Trivy CI workflow. The baseline is generated from the actual JSON reports: seven images from commit `e4837a0ad5df407ec0492f461c9dba4dc791d22f`, and the SeaweedFS 4.59 candidate from commit `14d6d72317ab54561cb9acd19cdb6497863d15db`. All source reports used Trivy 0.77.0 and the same vulnerability DB update (2026-12-28 13:15:19 UTC). Individual report SHA-256 hashes, image references, target identities, and findings are retained in `baseline.json`. The candidate's digest matches the promoted SeaweedFS image. Future scans of locally built images may differ; the gate intentionally requires review when new findings appear.
+Eight images are covered by the existing Trivy CI workflow. The initial baseline was generated from the actual JSON reports: seven images from commit `e4837a0ad5df407ec0492f461c9dba4dc791d22f`, and the SeaweedFS 4.59 candidate from commit `14d6d72317ab54561cb9acd19cdb6497863d15db`. All initial source reports used Trivy 0.77.0 and the same vulnerability DB update (2026-12-28 13:15:19 UTC). Individual report SHA-256 hashes, image references, target identities, and findings are retained in `baseline.json`. The candidate's digest matches the promoted SeaweedFS image. Future scans of locally built images may differ; the gate intentionally requires review when new findings appear.
 
 | Component | Initial findings | Snapshot findings | Critical | High |
 | --- | ---: | ---: | ---: | ---: |
@@ -28,6 +28,55 @@ Total reported findings fell by 494 (13.1%); high/critical findings fell from 82
 - Streaming/monitoring: Python dependency remediation and pip checks were performed. Remaining results are predominantly inherited base-image OS findings. Raw results are retained rather than suppressed.
 - Local runtime: after storage maintenance both Airflow DAG schedules were restored; the archive consumer was restarted. The producer was intentionally kept stopped.
 
+
+## Airflow follow-up review (2026-12-29)
+
+The Airflow component was reviewed independently of the original
+2026-12-28 snapshot.
+
+- CI commit: `ea0def63f6ab7686062485094dce9f2868899c72`.
+- Trivy version: 0.77.0.
+- Vulnerability database updated: 2026-12-29 07:14:17 UTC.
+- Report SHA-256: `35ead5574d3972d2358b75d88d57ad69b2600041e63f6d1d3ae76f76a0019130`.
+- All six previously recognized scan targets were retained.
+- Current Airflow inventory: 1945 findings, including 5 critical
+  and 292 high.
+- Three new HIGH findings affect `linux-libc-dev`
+  version `6.12.121-1+deb13u0+dhi0`:
+  - CVE-2026-146388
+  - CVE-2026-157425
+  - CVE-2026-157642
+- Trivy reported no fixed version for these three findings.
+- Grype 0.124.0 identified DHI Debian 13 on the local image and
+  reported 551 findings, with no linux-libc-dev matches.
+  This is supplemental evidence, not a scan of the identical CI
+  image or proof that the vulnerabilities have been fixed.
+- Grype does not match upstream kernel vulnerabilities against
+  kernel-header packages by default. Docker recommends a scanner
+  supporting its DHI advisory feed.
+- Package-removal simulations encountered dependencies and held
+  Python packages. No packages were forcibly removed.
+- Previously reported finding no longer detected:
+  `CVE-2026-157425` (linux-libc-dev, CRITICAL).
+  Removed from the comparison snapshot so reappearance will
+  require review. This is not evidence of remediation.
+
+Decision: retain the three exact new findings as reviewed,
+open findings for the local-development/portfolio scope.
+Do not treat them as fixed or production-accepted.
+
+Follow-up: review upstream updates during weekly audits and
+assess the actual deployment host kernel separately.
+
+References:
+
+- https://docs.docker.com/dhi/how-to/scan/
+- https://oss.anchore.com/docs/reference/grype/configuration/
+- https://security-tracker.debian.org/tracker/CVE-2026-146388
+- https://security-tracker.debian.org/tracker/CVE-2026-157425
+- https://security-tracker.debian.org/tracker/CVE-2026-157642
+
+
 ## Policy
 
 The existing workflow still uses Trivy inventory mode and uploads full JSON, summary, and high/critical artifacts. The regression gate runs after artifact upload. It:
@@ -45,7 +94,7 @@ Status for all items: open for review. Proposed owner: repository maintainer. Su
 
 | Component | Outstanding high/critical | Follow-up |
 | --- | ---: | --- |
-| Airflow | 295 (6 critical) | Latest audited 3.4.1 full image. Four critical findings are in linux-libc-dev headers, one in libxml2 and one in openssh-client. Header findings do not establish vulnerability of the running host kernel. Evaluate official base refreshes or an isolated slim-image build with the required providers/auth manager; do not remove packages blindly. |
+| Airflow | 297 (5 critical) | Latest audited 3.4.1 full image. Three critical findings are in linux-libc-dev headers, one in libxml2 and one in openssh-client. Header findings do not establish vulnerability of the running host kernel. Evaluate official base refreshes or an isolated slim-image build with the required providers/auth manager; do not remove packages blindly. |
 | PostgreSQL | 135 (4 critical) | OS findings include libsqlite3-0, libxml2 and zlib1g; the gosu binary also reports a Go standard-library critical finding. Review upstream fixes and actual code reachability rather than replacing the vendor privilege-drop binary without tests. |
 | Kafka | 4 high | Remaining Java dependencies include lz4-java and snappy-java; track supported upstream updates and test compatibility. Separate JDK Java4Shell advisory CVE-2026-114938: local container CPU flags did not expose AVX-512 VBMI at verification time; reevaluate on every deployment target and update the JDK when supported. |
 | Grafana | 98 high | Latest audited 13.4.1; findings predominantly in bundled Go plugin binaries and Alpine packages. Track upstream image updates and review active plugin exposure. |
