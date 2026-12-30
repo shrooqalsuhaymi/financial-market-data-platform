@@ -4,7 +4,11 @@
 
 This is my first hands-on data engineering project. My goal is to build a reliable platform to collect, store, process, monitor, and analyze financial market data using both scheduled and real-time pipelines.
 
-The project currently supports batch extraction, incremental processing, historical backfill, workflow orchestration, real-time streaming, operational monitoring, and alerting.
+The project supports batch extraction, incremental processing, historical backfill, workflow orchestration, real-time streaming, operational monitoring, alerting, automated integration tests, security regression checks, and financial analytics.
+
+I also developed a separate [Financial Market Power BI Analytics](https://github.com/shrooqalsuhaymi/financial-market-powerbi-analytics) project connected to the Gold layer. The two repositories represent the data engineering and business intelligence layers of the same local analytical platform.
+
+The core local portfolio implementation is complete. Production deployment and further operational hardening remain future work.
 
 ## Data Sources
 
@@ -25,6 +29,7 @@ flowchart TD
     Bronze --> Staging[PostgreSQL Staging]
     Staging --> Silver[Validated Silver]
     Silver --> Gold[dbt Gold Models]
+    Gold --> BI[Power BI Analytics - Separate Project]
 
     WS[Coinbase WebSocket] --> Producer[Async Kafka Producer]
     Producer --> Kafka[Apache Kafka]
@@ -54,7 +59,7 @@ flowchart TD
 | Bronze | Original REST data stored in SeaweedFS. |
 | Staging | Raw REST records loaded into PostgreSQL as JSONB. |
 | Silver | Validated and deduplicated trade data. |
-| Gold | Aggregated financial data for analysis. |
+| Gold | Minute, hourly, and daily financial data and derived analytical metrics. |
 | Control | Watermarks and incremental pipeline state. |
 | Streaming | Live market events, trade views, and gap reconciliation. |
 | Streaming Archive | Raw Kafka events stored in SeaweedFS. |
@@ -95,18 +100,27 @@ The REST pipeline is the authoritative source for analytical data. Streaming dat
 | monitoring/generate_secrets.py | Grafana secret generation. |
 | monitoring/grafana/build_dashboard.py | Grafana dashboard generation. |
 | monitoring/prometheus/rules/market_alerts.yml | Operational alert rules. |
+| streaming/kafka.Dockerfile | Audited security-patched Kafka image build. |
+| analytics/models/ | dbt dimensional models, financial aggregates, and time-series metrics. |
+| analytics/tests/ | dbt data quality, financial calculation, and reconciliation tests. |
+| .github/workflows/dbt.yml | Initial, incremental, late-arriving, and replay integration scenarios. |
+| .github/workflows/streaming.yml | Kafka delivery, recovery, and reconciliation integration tests. |
+| .github/workflows/security.yml | Container image scans and security regression enforcement. |
+| security/baseline.json | Reviewed vulnerability finding inventory and scan provenance. |
+| security/check_gate.py | Fail-closed regression gate for new or changed high/critical findings and lost scan coverage. |
+| security/README.md | Security evidence and residual risk register. |
 
 ## Infrastructure
 
 The infrastructure runs locally using Docker Compose.
 
-- PostgreSQL 17.4
-- SeaweedFS
+- PostgreSQL 17.12 (Bookworm)
+- SeaweedFS 4.59
 - Apache Airflow 3.4.1
-- Apache Kafka 4.4.0 in KRaft mode
+- Apache Kafka 4.4.0 in KRaft mode, using an audited security-patched image
 - Python 3.12 streaming and monitoring containers
-- Prometheus
-- Grafana
+- Prometheus 3.13.7
+- Grafana 13.4.1
 
 Airflow has a separate PostgreSQL metadata database.
 
@@ -119,7 +133,7 @@ The Compose configuration is divided into:
 
 Docker volumes preserve data across container recreation.
 
-SeaweedFS, the streaming and monitoring Python base images, Prometheus, and Grafana use pinned image digests.
+PostgreSQL, SeaweedFS, the streaming and monitoring Python base images, Prometheus, and Grafana use pinned image digests. The custom Kafka image is built from a pinned upstream base.
 
 The streaming services share one Docker image but run as independent containers using a non-root user. The monitoring exporter also runs as a non-root user with a read-only container filesystem.
 
@@ -206,6 +220,57 @@ Metrics include:
 The incremental fact model uses load timestamps to identify affected minutes and recalculates those minutes when new or historical trades arrive.
 
 dbt tests validate model grain, financial metric calculations, and reconciliation between Silver and Gold.
+
+## Financial Analytics
+
+I extended the Gold layer with additional analytical views to support financial reporting and time-series analysis.
+
+| Model | Purpose |
+|---|---|
+| `market_minute_metrics` | Minute-level returns, price ranges, and average trade metrics. |
+| `fact_market_hour` | Hourly financial aggregates and coverage metrics. |
+| `fact_market_day` | Daily financial aggregates and coverage metrics. |
+
+The three additional models are views over the analytical data. The existing minute fact remains incremental, and the three dimension models remain part of the star schema.
+
+### Financial Metrics
+
+The analytical models support:
+
+- Open, high, low, and close prices.
+- Trade count, base currency volume, and quote currency volume.
+- Volume-weighted average price (VWAP).
+- Observed price changes and consecutive-minute returns.
+- Average trading activity.
+- Minute-bucket coverage.
+- Sample volatility of observed minute-level log returns.
+
+I use total quote volume divided by total traded base volume for period-level VWAP rather than averaging minute VWAP values.
+
+Coverage compares observed minute buckets with the expected calendar minute buckets. Partial periods are retained and identified rather than treated as complete.
+
+Volatility is not annualized. Minute-bucket coverage does not independently establish that every underlying exchange trade was collected.
+
+Additional dbt tests validate aggregation grain, financial calculations, and reconciliation across minute, hourly, and daily models.
+
+For further details, see [financial analytics documentation](docs/financial_analytics.md).
+
+### Power BI Report
+
+I developed a separate Power BI project connected to the PostgreSQL Gold layer using a dedicated read-only account.
+
+The report includes:
+
+- A star schema with three dimensions and a minute-level fact table.
+- 16 explicit DAX measures.
+- Market Overview and Market Activity & Volatility report pages.
+- Synchronized date slicers and cross-visual filtering.
+- A custom Financial Market Midnight theme.
+- Power BI Project (PBIP) source files tracked with Git.
+
+The report uses Import mode. Data becomes available in Power BI after refresh rather than through a direct live streaming connection.
+
+[Financial Market Power BI Analytics](https://github.com/shrooqalsuhaymi/financial-market-powerbi-analytics)
 
 ## Workflow Orchestration
 
@@ -468,6 +533,73 @@ Alerts are evaluated by Prometheus and displayed in its Alerts interface.
 
 External notifications through email, messaging services, or Alertmanager are not configured yet.
 
+## Security Auditing and Regression Control
+
+I implemented container vulnerability scanning and a security regression gate in GitHub Actions using Trivy.
+
+The workflow covers eight components:
+
+- Airflow.
+- PostgreSQL.
+- SeaweedFS.
+- Kafka.
+- Streaming.
+- Monitoring.
+- Prometheus.
+- Grafana.
+
+Full scanner reports are uploaded as workflow artifacts. A successful inventory scan does not mean that an image has no vulnerabilities.
+
+### Image Remediation
+
+| Component | Change and Validation |
+|---|---|
+| PostgreSQL | Upgraded to 17.12 Bookworm using a pinned image digest. Database volumes were backed up and row counts, index status, collations, and scheduled pipeline execution were verified. |
+| Kafka | Built an audited security-patched 4.4.0 image from a pinned upstream base. Baseline and candidate CI integration tests passed. The local data volume and all four recorded consumer-group offsets were preserved. A cold-backup archive was verified. |
+| SeaweedFS | Upgraded from 4.58 to 4.59 using the audited image digest. A cold backup was verified, the original volume was retained, and the S3 object keys, sizes, and ETags matched before and after the upgrade. |
+| Streaming and monitoring | Reviewed and remediated Python dependencies and verified dependency consistency. |
+
+The Kafka audit reduced reported findings from 75 to 8 in the reviewed comparison, with critical findings reduced from one to zero.
+
+The SeaweedFS comparison reported 38 findings for the previous image and zero findings for the audited 4.59 candidate.
+
+These are results from specific scan snapshots, not guarantees about future vulnerability reports or production exposure.
+
+### Security Regression Gate
+
+I maintain a reviewed baseline of outstanding HIGH and CRITICAL findings in `security/baseline.json`.
+
+The gate:
+
+1. Validates report structure, image references, and recognized package inventory.
+2. Checks that previously recognized scan targets remain present.
+3. Rejects new or changed HIGH and CRITICAL finding identities, including increases in duplicate counts.
+4. Reports findings that are no longer detected without silently modifying the baseline.
+
+The gate intentionally failed when three newly reported HIGH findings appeared in the Airflow image. The exact findings were reviewed and documented in a scoped baseline update.
+
+No blanket vulnerability suppression or automatic baseline acceptance is used. A passing regression gate means that there is no new blocking regression relative to the reviewed snapshot; previously recorded findings may remain unresolved.
+
+The project still has residual security risks. Before production deployment, unresolved high/critical findings require remediation or formal review and risk acceptance, and deployment-specific security and recovery controls must be assessed.
+
+Detailed evidence, scan provenance, and residual risks are documented in [security/README.md](security/README.md).
+
+## Continuous Integration
+
+GitHub Actions runs the project's unit checks, integration scenarios, and security audits.
+
+| Workflow | Validation |
+|---|---|
+| Financial Market CI | Python checks and unit tests. |
+| Financial Market Integration Tests | Isolated infrastructure and pipeline behavior. |
+| Financial Market dbt Integration | Initial build, late-arriving data, incremental processing, and idempotent replay. |
+| Financial Market Kafka Integration | Delivery, crash recovery, reconciliation, and baseline versus patched-image compatibility. |
+| Financial Market Security Audit | Container vulnerability inventories and reviewed-baseline regression checks. |
+
+The integration workflows use isolated test infrastructure rather than the local project's persisted data.
+
+The security workflow is an additional regression control, not a replacement for reviewing full vulnerability reports or applying deployment security policies.
+
 ## Testing and Validation
 
 ### REST and Orchestration
@@ -533,6 +665,23 @@ External notifications through email, messaging services, or Alertmanager are no
 The final regression suite includes selected unit tests across extraction, pipeline logic, streaming offsets, reliability, and monitoring.
 
 It does not represent full production-scale integration or performance testing.
+
+### Security and Financial Analytics
+
+| Test | Result |
+|---|---|
+| Kafka baseline and patched-image integration scenarios | Passed |
+| Kafka cold-backup verification and consumer-group offset preservation | Passed |
+| SeaweedFS cold-backup verification | Passed |
+| S3 key, size, and ETag inventory comparison | Passed |
+| Security regression gate unit tests | 12/12 passed |
+| Detection of new Airflow HIGH findings | Gate failed as intended; findings reviewed |
+| dbt project discovery | 7 models and 16 data tests |
+| Selected analytical dbt build | 3 views and 1 test passed |
+| Scheduled Airflow execution after analytics changes | Passed |
+| Power BI saved measure validation and interactive filters | Passed |
+
+Cold-backup verification and object inventory matching are continuity checks, not full restore drills or independent byte-for-byte verification of every live object.
 
 ## Results
 
@@ -616,6 +765,26 @@ Docker reported approximately 9.19 GB of image storage, 2.03 GB of local volume 
 
 These results are individual observations from the local development environment, not production capacity benchmarks.
 
+### Financial Analytics
+
+A Power BI report snapshot using the Gold-layer data for December 26–29, 2026 showed:
+
+| Metric | Observed Result |
+|---|---:|
+| Trading pair | BTC-USD |
+| Underlying trades | 3,063,840 |
+| Observed product-minute buckets | 4,725 |
+| Expected product-minute buckets | 5,760 |
+| Data coverage | 82.03% |
+| Total traded base volume | 25,726.54 BTC |
+| Total traded quote volume | $1,258,549,506.74 |
+| Market VWAP | $48,920.29 |
+| Average trades per observed minute | 648.43 |
+
+The report contains aggregated minute-level records rather than individual trades. The values represent a historical imported snapshot and may change after further pipeline processing and report refresh.
+
+December 27 and December 28 had all expected minute buckets; the first and last observation days were partial.
+
 ## Current Limitations
 
 - Kafka, PostgreSQL, and SeaweedFS are deployed locally without production-level high availability.
@@ -638,7 +807,11 @@ These results are individual observations from the local development environment
 - The monitoring stack itself is not highly available.
 - Concurrent manual REST pipeline execution outside Airflow has not been tested.
 - Gold incremental processing assumes sequential loading and transformation.
-- Authentication, network security, backup procedures, and deployment require additional hardening.
+- Security scanning and targeted remediation have been implemented, but unresolved high/critical findings remain and require review before production.
+- Cold backups have been verified for maintenance, but complete recovery drills and production backup scheduling remain necessary.
+- Authentication, network security, and production deployment require additional hardening.
+- Financial analytics currently focus on BTC-USD, and the current Power BI dataset covers a limited historical observation period.
+- Power BI uses Import mode; cloud publication and scheduled refresh are not configured.
 - Performance has not been tested at production scale.
 
 ## How to Run
@@ -951,6 +1124,24 @@ python -m tests.verify_streaming_reconciliation --end-offset 20464
 
 This verification assumes a continuous offset range beginning at zero, with all corresponding PostgreSQL records and archive blocks still available.
 
+### Financial Analytics and Power BI
+
+Once the Gold models are built, the additional hourly, daily, and minute-metric views are included in the standard dbt build. The scheduled Airflow DAG also builds and tests them.
+
+The report source and its setup instructions are available in the separate [Financial Market Power BI Analytics](https://github.com/shrooqalsuhaymi/financial-market-powerbi-analytics) repository.
+
+Use a dedicated read-only PostgreSQL account for Power BI. Do not commit credentials or local report data caches.
+
+### Security Gate Validation
+
+Run the security gate's unit tests:
+
+```powershell
+python -m unittest discover -s tests -p test_security_gate.py
+```
+
+The full container scans run in GitHub Actions. Review the uploaded reports and the risk register before making baseline changes.
+
 ## Technologies
 
 - Python
@@ -965,14 +1156,18 @@ This verification assumes a continuous offset range beginning at zero, with all 
 - Apache Airflow
 - Prometheus
 - Grafana
+- Trivy
+- GitHub Actions
 - Git and GitHub
+- Microsoft Power BI and DAX (separate analytics project)
 
 ## Next Steps
 
-- Testing, security, and deployment.
-- Financial data analytics.
-- Power BI dashboard development.
-- Final documentation and portfolio preparation.
+- Evaluate production-scale deployment, performance, and high availability.
+- Continue vulnerability review, upstream image updates, and deployment security hardening.
+- Perform full restoration drills and develop backup lifecycle procedures.
+- Extend the analytical data to additional trading pairs and longer observation periods.
+- Explore Power BI Service deployment and scheduled refresh.
 
 ## Project Status
 
@@ -982,9 +1177,9 @@ This verification assumes a continuous offset range beginning at zero, with all 
 - [x] Orchestration
 - [x] Real-time streaming
 - [x] Reliability and monitoring
-- [ ] Testing, security, and deployment
-- [ ] Financial data analytics
-- [ ] Power BI
-- [ ] Final documentation
+- [x] Automated testing, local deployment, and security regression controls
+- [x] Financial data analytics
+- [x] Power BI analytics report
+- [x] Project documentation and portfolio preparation
 
-The project is still in progress.
+The core local portfolio project is complete. This is a local development implementation, not a certification of production readiness.
