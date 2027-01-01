@@ -6,6 +6,9 @@ RUN mkdir -p /opt/airflow/project /opt/airflow/venvs /opt/airflow/config \
     && chown -R airflow:0 /opt/airflow/project /opt/airflow/venvs /opt/airflow/config
 
 USER airflow
+RUN python -m pip install --no-cache-dir --only-binary=:all: \
+    apache-airflow==3.4.1 pyarrow==26.0.1 \
+    && python -m pip check
 
 COPY --chown=airflow:0 requirements.txt requirements-dbt.txt /opt/airflow/project/
 
