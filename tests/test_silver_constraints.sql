@@ -81,6 +81,30 @@ EXCEPTION
 END;
 $$;
 
+DO $$
+DECLARE
+    invalid_id BIGINT;
+BEGIN
+    FOREACH invalid_id IN ARRAY ARRAY[0, -1]
+    LOOP
+        BEGIN
+            UPDATE silver.trades
+            SET trade_id = invalid_id
+            WHERE product_id = 'TEST-USD'
+              AND trade_id = 1;
+
+            RAISE EXCEPTION 'FAIL: Invalid trade ID accepted';
+
+        EXCEPTION
+            WHEN check_violation THEN
+                RAISE NOTICE 'PASS: Trade ID % rejected', invalid_id;
+        END;
+    END LOOP;
+END;
+$$;
+
+
+
 -- Test invalid product
 DO $$
 BEGIN

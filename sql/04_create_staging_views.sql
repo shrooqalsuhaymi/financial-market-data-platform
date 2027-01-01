@@ -49,7 +49,7 @@ SELECT
 
     ARRAY_REMOVE(
         ARRAY[
-            CASE WHEN trade_id IS NULL
+            CASE WHEN trade_id IS NULL OR trade_id <= 0
                 THEN 'invalid_trade_id' END,
 
             CASE WHEN price IS NULL

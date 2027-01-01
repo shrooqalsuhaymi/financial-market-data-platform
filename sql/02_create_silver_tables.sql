@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS silver.ingestion_batches (
 );
 
 CREATE TABLE IF NOT EXISTS silver.trades (
-    trade_id     BIGINT       NOT NULL,
+    trade_id     BIGINT       NOT NULL CHECK (trade_id > 0),
     product_id   TEXT         NOT NULL,
     price        NUMERIC      NOT NULL CHECK (price > 0 AND price < 'Infinity'::NUMERIC),
     size         NUMERIC      NOT NULL CHECK (size > 0 AND size < 'Infinity'::NUMERIC),

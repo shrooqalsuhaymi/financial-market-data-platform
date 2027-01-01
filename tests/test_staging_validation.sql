@@ -23,7 +23,9 @@ WITH test_cases AS (
             (5, '{"trade_id": 999999999999999999999}'::JSONB),
             (6, '{}'::JSONB),
             (7, '{"price": "NaN"}'::JSONB),
-            (8, '{"price": "Infinity"}'::JSONB)
+            (8, '{"price": "Infinity"}'::JSONB),
+            (9, '{"trade_id": 0}'::JSONB),
+            (10, '{"trade_id": -1}'::JSONB)
     ) AS cases(record_index, changes)
 )
 
@@ -70,7 +72,9 @@ BEGIN
                 (5, ARRAY['invalid_trade_id']),
                 (6, ARRAY['invalid_ingested_at']),
                 (7, ARRAY['invalid_price']),
-                (8, ARRAY['invalid_price'])
+                (8, ARRAY['invalid_price']),
+                (9, ARRAY['invalid_trade_id']),
+                (10, ARRAY['invalid_trade_id'])
         ) AS expected(record_index, reasons)
 
         LEFT JOIN staging.v_trades_validated AS actual
