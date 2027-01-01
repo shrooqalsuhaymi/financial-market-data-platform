@@ -1,18 +1,24 @@
-# Virtual environment
+# Python environments and cache
 .venv/
-
-# Python cache files
+.venv-dbt/
 __pycache__/
 *.pyc
+.pytest_cache/
 
-# Environment variables and secrets
+# Environment variables
 .env
-
-.venv-dbt/
+.env.*
+!.env.example
 
 # dbt
 analytics/target/
 analytics/logs/
 analytics/dbt_packages/
 analytics/.user.yml
-.venv-dbt/
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store

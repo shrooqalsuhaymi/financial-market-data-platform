@@ -84,8 +84,7 @@ The observed market experienced higher trading activity,
 larger recorded volume and greater price variability on
 December 28 compared with December 27.
 
-These findings are descriptive and do not establish
-causation or predict future market performance.
+These observations are based only on the collected historical data.
 
 ## Data Quality and Validation
 

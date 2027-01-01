@@ -602,6 +602,8 @@ The security workflow is an additional regression control, not a replacement for
 
 ## Testing and Validation
 
+On January 1, 2027, I reran 102 unit tests in an isolated Docker container and verified the new trade ID checks in PostgreSQL. All tests passed.
+
 ### REST and Orchestration
 
 | Test | Result |
@@ -818,6 +820,28 @@ December 27 and December 28 had all expected minute buckets; the first and last 
 
 ### Initial Setup
 
+Requirements:
+
+- Python 3.12
+- Docker Desktop with Docker Compose
+- Git
+- PowerShell
+
+Clone the repository:
+
+```powershell
+git clone https://github.com/shrooqalsuhaymi/financial-market-data-platform.git
+cd financial-market-data-platform
+```
+
+Create and activate a virtual environment:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+
 Install the Python dependencies in a virtual environment:
 
 ```powershell
@@ -836,14 +860,23 @@ For local monitoring development and testing:
 python -m pip install -r requirements-monitoring.txt
 ```
 
-Create a `.env` file using `.env.example` and set the required credentials.
+Create a local configuration file:
+
+```powershell
+if (!(Test-Path .env)) {
+    Copy-Item .env.example .env
+}
+```
+
+Set your local credentials in `.env`.
+
 
 Never commit the `.env` file.
 
 Start the base infrastructure:
 
 ```powershell
-docker compose up -d
+docker compose up -d --wait --wait-timeout 120
 ```
 
 Initialize the database schemas, tables, and views:
@@ -860,7 +893,23 @@ Get-ChildItem -Path 'sql/0[1-6]_*.sql','sql/08_*.sql','sql/09_*.sql','sql/10_*.s
 
 `sql/07_process_batch.sql` is a processing query used by the transformation code rather than a standalone initialization script.
 
-Ensure the configured raw storage bucket exists before ingestion.
+Create the raw storage bucket if it does not exist:
+
+```powershell
+@'
+import os
+from storage import s3
+
+bucket = os.environ["S3_BUCKET"]
+buckets = s3.list_buckets()["Buckets"]
+
+if bucket not in [item["Name"] for item in buckets]:
+    s3.create_bucket(Bucket=bucket)
+
+s3.head_bucket(Bucket=bucket)
+print("Storage ready")
+'@ | python -
+```
 
 For a new database, run an initial batch:
 
@@ -1142,6 +1191,14 @@ python -m unittest discover -s tests -p test_security_gate.py
 
 The full container scans run in GitHub Actions. Review the uploaded reports and the risk register before making baseline changes.
 
+
+## Documentation
+
+- [Data Dictionary](docs/data_dictionary.md)
+- [Architecture Decisions](docs/architecture_decisions.md)
+- [Financial Analytics](docs/financial_analytics.md)
+- [Security Audit](security/README.md)
+
 ## Technologies
 
 - Python
@@ -1182,4 +1239,4 @@ The full container scans run in GitHub Actions. Review the uploaded reports and 
 - [x] Power BI analytics report
 - [x] Project documentation and portfolio preparation
 
-The core local portfolio project is complete. This is a local development implementation, not a certification of production readiness.
+The project is complete for local use. Production deployment is a future step.
