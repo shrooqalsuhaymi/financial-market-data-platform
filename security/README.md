@@ -77,6 +77,78 @@ References:
 - https://security-tracker.debian.org/tracker/CVE-2026-157642
 
 
+## Follow-up review (2027-01-01)
+
+I reviewed the new findings after the security audit failed. I kept the
+regression gate unchanged and updated the affected images where supported
+fixes were available.
+
+Airflow changes:
+
+- PyArrow 25.0.1 to 26.0.1.
+- sudo to `1.9.16p2-3+deb13u9+dhi0`.
+- linux-libc-dev to `6.12.124-1+deb13u0+dhi0`.
+- libsqlite3-0 and sqlite3 to `3.46.1-7+deb13u2+dhi13`.
+
+I tested the candidate locally. Airflow remained on 3.4.1, and pip check
+passed in the Airflow, pipeline and dbt Python environments. The four
+system package upgrades did not remove any packages in the APT simulation.
+The updated local stack has not yet been tested with this candidate.
+
+The CI report for commit `d7c0c841eeb5c336eab50b3cf9acdfeffde8fd5e`
+used Trivy 0.77.0 with the vulnerability database updated on
+2026-12-31 07:08:14 UTC. All previously recognized targets were retained.
+
+| Component | Previous reviewed HIGH/CRITICAL | Latest HIGH/CRITICAL | New/changed identities | Old identities no longer reported |
+| --- | ---: | ---: | ---: | ---: |
+| Airflow | 297 | 187 | 67 | 177 |
+| PostgreSQL | 135 | 136 | 1 | 0 |
+| Monitoring | 54 | 55 | 1 | 0 |
+| Streaming | 54 | 55 | 1 | 0 |
+
+The initial January 1 Airflow scan had 283 HIGH/CRITICAL findings;
+the latest scan has 187, including 3 critical. The PyArrow finding
+(CVE-2026-111497) and the two new sudo findings (CVE-2026-155025 and
+CVE-2026-155918) are no longer reported. Compared with the scan just
+before the system package updates, the latest report has no additional
+package/CVE/severity combinations when package version and path are
+excluded, and 95 fewer findings by that comparison.
+
+I reviewed the 67 exact Airflow additions: 52 previously reported
+package/CVE/severity combinations changed to the updated package
+versions, and 15 combinations were not in the previous reviewed
+snapshot. Of those 15, 13 are HIGH linux-libc-dev findings:
+
+- CVE-2026-157427, CVE-2026-157432, CVE-2026-157601
+- CVE-2026-157765, CVE-2026-157770, CVE-2026-157771
+- CVE-2026-157776, CVE-2026-157799, CVE-2026-157805
+- CVE-2026-157831, CVE-2026-157841, CVE-2026-161615, CVE-2026-161618
+
+The other two are CVE-2026-159452 in libsqlite3-0 and sqlite3.
+The same CVE is the only new HIGH finding in PostgreSQL, Monitoring
+and Streaming. Trivy reports no fixed version for these 70 new or
+changed identities. DHI provides separate advisories; Trivy does not
+read that advisory feed, so the SQLite finding is retained rather than
+assumed fixed. I have not verified the DHI advisory outcome with a second
+scanner for the new candidate.
+
+The updated baseline retains these exact findings as open. Removed
+identities include version changes and findings no longer reported;
+their removal is not proof that every underlying CVE was fixed. The
+other four component snapshots are unchanged. Report hashes, image
+references, target coverage and the exact findings are in
+`baseline.json`.
+
+The remaining findings are still open and need review before production
+use. The gate continues to fail on new or changed HIGH/CRITICAL findings.
+
+References:
+
+- https://arrow.apache.org/blog/2026/11/03/26.0.1-release/
+- https://security-tracker.debian.org/tracker/CVE-2026-159452
+- https://security-tracker.debian.org/tracker/source-package/sudo
+- https://docs.docker.com/dhi/how-to/scan/
+
 ## Policy
 
 The existing workflow still uses Trivy inventory mode and uploads full JSON, summary, and high/critical artifacts. The regression gate runs after artifact upload. It:
@@ -90,16 +162,16 @@ A zero-vulnerability report is not proof of absence of all vulnerabilities. The 
 
 ## Residual risk register
 
-Status for all items: open for review. Proposed owner: repository maintainer. Suggested review cadence: every weekly audit and before any public or production deployment.
+Status for all items: open for review. Counts reflect the latest reviewed snapshot for each component. Proposed owner: repository maintainer. Suggested review cadence: every weekly audit and before any public or production deployment.
 
 | Component | Outstanding high/critical | Follow-up |
 | --- | ---: | --- |
-| Airflow | 297 (5 critical) | Latest audited 3.4.1 full image. Three critical findings are in linux-libc-dev headers, one in libxml2 and one in openssh-client. Header findings do not establish vulnerability of the running host kernel. Evaluate official base refreshes or an isolated slim-image build with the required providers/auth manager; do not remove packages blindly. |
-| PostgreSQL | 135 (4 critical) | OS findings include libsqlite3-0, libxml2 and zlib1g; the gosu binary also reports a Go standard-library critical finding. Review upstream fixes and actual code reachability rather than replacing the vendor privilege-drop binary without tests. |
+| Airflow | 187 (3 critical) | Updated 3.4.1 image. One critical finding is in linux-libc-dev headers, one in libxml2 and one in openssh-client. Header findings do not establish vulnerability of the running host kernel. Evaluate official base refreshes or an isolated slim-image build with the required providers/auth manager; do not remove packages blindly. |
+| PostgreSQL | 136 (4 critical) | OS findings include libsqlite3-0, libxml2 and zlib1g; the gosu binary also reports a Go standard-library critical finding. Review upstream fixes and actual code reachability rather than replacing the vendor privilege-drop binary without tests. |
 | Kafka | 4 high | Remaining Java dependencies include lz4-java and snappy-java; track supported upstream updates and test compatibility. Separate JDK Java4Shell advisory CVE-2026-114938: local container CPU flags did not expose AVX-512 VBMI at verification time; reevaluate on every deployment target and update the JDK when supported. |
 | Grafana | 98 high | Latest audited 13.4.1; findings predominantly in bundled Go plugin binaries and Alpine packages. Track upstream image updates and review active plugin exposure. |
 | Prometheus | 12 high | Retain 3.13.7 LTS for now; monitor fixes from the LTS branch and review Go binary dependency findings. |
-| Streaming / Monitoring | 54 high each | Track upstream Python base OS fixes. Trivy reports setuptools 70.3.0 via Python SBOM metadata; local checks found no such installed or vendored setuptools code in the checked environments. Treat this as a suspected metadata-only result pending scanner/vendor confirmation, not a blanket exemption. |
+| Streaming / Monitoring | 55 high each | Track upstream Python base OS fixes. Trivy reports setuptools 70.3.0 via Python SBOM metadata; local checks found no such installed or vendored setuptools code in the checked environments. Treat this as a suspected metadata-only result pending scanner/vendor confirmation, not a blanket exemption. |
 | SeaweedFS | 0 | Continue scheduled scanning and storage recovery drills. |
 
 Before production, reassess these findings against the target threat model, exposure, secrets/IAM, TLS/authentication, network isolation, host/kernel patching, recovery drills, and deployment-specific controls. Critical/high findings still unresolved are a production release blocker until formally remediated or accepted by the responsible security owner.
